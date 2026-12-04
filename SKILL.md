@@ -1,5 +1,5 @@
 ---
-name: xianyu-tax-skill
+name: cn-ecommerce-tax
 description: 中国个人电商与个体工商户 2026 新规税务确定性精算引擎。当用户询问电商报税、自然人切个体户换照分界核算、2026 新《增值税法》按日 1,000 元起征点剔除、个税《经营所得 A/B 表》防重复计税、年度 6 万元基本减除额在工资与经营所得间最优分配、进货与运费发票合规自检，或导入千牛、抖店、拼多多、闲鱼、闲管家订单 CSV 算税时调用。
 ---
 
@@ -11,12 +11,12 @@ description: 中国个人电商与个体工商户 2026 新规税务确定性精�
 
 1. **严禁大模型心算或套用 2026 年以前的过期起征点**：
    - 严禁套用旧版按次 500 元增值税起征点。自 2026 年 1 月 1 日起（《财政部 税务总局公告 2026 年第 10 号》），未办照自然人按次（日）纳税起征点为 **每日不含税销售额 `1,000 元`**。
-   - 涉及订单汇总、价税分离、超额累进个税与免征额对比时，必须运行 `cli/xianyu-tax.mjs` 并加 `--json` 读取分钱级精确结果。
+   - 涉及订单汇总、价税分离、超额累进个税与免征额对比时，必须运行 `cli/cn-tax.mjs` 并加 `--json` 读取分钱级精确结果。
 2. **严格采用确认收货时间（`confirm_time`）作为计税归属口径**：
    - 国内电商平台向税务机关按季推送收入均以买家确认收货 / 订单结算完成时间（`confirm_time`）为准，而非下单时间（`order_time`）。
    - 仅当用户导出的表格确实缺失确认收货时间列时，才允许加 `--fallback-order-time` 回退估算，并明确告知口径差异。
 3. **100% 本地隐私边界**：
-   - 所有订单 CSV 仅在本地通过 `cli/xianyu-tax.mjs` 解析，严禁将用户原始财务订单上传至外部接口。
+   - 所有订单 CSV 仅在本地通过 `cli/cn-tax.mjs` 解析，严禁将用户原始财务订单上传至外部接口。
 4. **法规条文依据**：
    - 需要引用具体公告文号、申报期限或超额累进税率阶梯时，先读取 `references/cn-tax-rules-2026.md`。
 
@@ -31,7 +31,7 @@ description: 中国个人电商与个体工商户 2026 新规税务确定性精�
 自动完成「亮照前自然人段 vs 亮照后新个体户段」切分、按日 1,000 元不含税起征点剔除、个税 A/B 表防重计核验、6 万免征额最优分配与进货/运费发票体检：
 
 ```bash
-node "<skill_root>/cli/xianyu-tax.mjs" analyze "<订单表路径.csv>" \
+node "<skill_root>/cli/cn-tax.mjs" analyze "<订单表路径.csv>" \
   --cutoff 2026-10-15 \
   --plat-income "16660.00,16776.00,18370.00" \
   --prev-other-residual 12500 \
@@ -60,7 +60,7 @@ node "<skill_root>/cli/xianyu-tax.mjs" analyze "<订单表路径.csv>" \
 无需订单表，直接测算同时有外部工资和经营利润时，6 万免征额放哪一边全年总个税最低：
 
 ```bash
-node "<skill_root>/cli/xianyu-tax.mjs" optimize-deduction \
+node "<skill_root>/cli/cn-tax.mjs" optimize-deduction \
   --profit 85000 \
   --wage 150000 \
   --social 24000 \
@@ -75,7 +75,7 @@ node "<skill_root>/cli/xianyu-tax.mjs" optimize-deduction \
 核算 `快递运费发票总额 ÷ 净成交订单笔数` 是否处于正常区间，并排查跨店串票引发的负毛利倒挂：
 
 ```bash
-node "<skill_root>/cli/xianyu-tax.mjs" check-invoices \
+node "<skill_root>/cli/cn-tax.mjs" check-invoices \
   --orders 1200 \
   --sales 260000 \
   --purchase-inv 225000 \

@@ -2462,7 +2462,7 @@ function formatMarkdownReport(report) {
   const cf = vatComparison.fullYearCounterfactual;
   lines.push('## 三、 2026 新《增值税法》按日 1,000 元剔除与办照省税对比');
   lines.push('');
-  lines.push(`- **亮照前自然人阶段（按次/日 1,000 元不含税起征点）**：`);
+  lines.push(`- **亮照前自然人阶段（《2026年第10号公告》第一条按次/日 1,000 元不含税起征点、第三条第三项第6目减按 1% 征收率）**：`);
   lines.push(`  - 有成交总天数：**${pv.activeDays} 天** = 免税日 **${pv.exemptDays} 天**（剔除免税销售额 ¥${pv.exemptNetSales.toFixed(2)}，含价税分离临界省税 **${pv.marginalExemptDays} 天**） + 达标应税日 **${pv.taxableDays} 天**`);
   lines.push(`  - 达标日应纳增值税（1%）：¥${pv.vatPayable.toFixed(2)} ｜ 减半附加税费（${Math.round(meta.surtaxRate * 100)}%）：¥${pv.surtaxPayable.toFixed(2)}`);
   lines.push(`  - 扣除已完税季度后待清缴合计：**¥${pv.remainingUnpaidVatAndSurtax.toFixed(2)}**（《增值税法实施条例》第44条法定申报期至 **${meta.naturalPersonVatDeadline}** 前，期内 0 滞纳金）`);
@@ -2774,7 +2774,7 @@ function formatMarkdownReport(report) {
       showToast('已生成并导出 3 份 UTF-8-BOM 税务备查 CSV 底稿');
     }
 
-    function loadSampleData() {
+    function loadSampleData(silent) {
       document.getElementById('cutoffInput').value = EMBEDDED_SAMPLE_CONFIG.cutoffDate;
       document.getElementById('platIncomeInput').value = EMBEDDED_SAMPLE_CONFIG.platformReportedQuarters.join(', ');
       document.getElementById('residualInput').value = EMBEDDED_SAMPLE_CONFIG.previousOtherIncomeResidual;
@@ -2788,7 +2788,9 @@ function formatMarkdownReport(report) {
       state.parsedCsv = parseOrderCsv(EMBEDDED_SAMPLE_CSV);
       state.fileName = 'sample-orders-2026.csv';
       recomputeAndRender();
-      showToast('已加载 2026 仿真示例账本（全部计算均在本地完成）');
+      if (silent !== true) {
+        showToast('已加载 2026 仿真示例账本（全部计算均在本地完成）');
+      }
     }
 
     function handleUploadedFile(file) {
@@ -2809,8 +2811,8 @@ function formatMarkdownReport(report) {
     }
 
     // Bind UI Events
-    document.getElementById('loadSampleBtn').addEventListener('click', loadSampleData);
-    document.getElementById('emptySampleBtn').addEventListener('click', loadSampleData);
+    document.getElementById('loadSampleBtn').addEventListener('click', () => loadSampleData(false));
+    document.getElementById('emptySampleBtn').addEventListener('click', () => loadSampleData(false));
     document.getElementById('emptyImportBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       document.getElementById('csvFileInput').click();
@@ -2891,7 +2893,7 @@ function formatMarkdownReport(report) {
 
     // Auto-load synthetic demo if ?demo=1 is passed (handy for instant preview & visual QA)
     if (location.search.includes('demo=1')) {
-      loadSampleData();
+      loadSampleData(location.search.includes('quiet=1'));
     }
   </script>
 </body>

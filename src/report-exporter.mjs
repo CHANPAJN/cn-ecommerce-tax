@@ -145,7 +145,7 @@ export function formatMarkdownReport(report) {
   const cf = vatComparison.fullYearCounterfactual;
   lines.push('## 三、 2026 新《增值税法》按日 1,000 元剔除与办照省税对比');
   lines.push('');
-  lines.push(`- **亮照前自然人阶段（按次/日 1,000 元不含税起征点）**：`);
+  lines.push(`- **亮照前自然人阶段（《2026年第10号公告》第一条按次/日 1,000 元不含税起征点、第三条第三项第6目减按 1% 征收率）**：`);
   lines.push(`  - 有成交总天数：**${pv.activeDays} 天** = 免税日 **${pv.exemptDays} 天**（剔除免税销售额 ¥${pv.exemptNetSales.toFixed(2)}，含价税分离临界省税 **${pv.marginalExemptDays} 天**） + 达标应税日 **${pv.taxableDays} 天**`);
   lines.push(`  - 达标日应纳增值税（1%）：¥${pv.vatPayable.toFixed(2)} ｜ 减半附加税费（${Math.round(meta.surtaxRate * 100)}%）：¥${pv.surtaxPayable.toFixed(2)}`);
   lines.push(`  - 扣除已完税季度后待清缴合计：**¥${pv.remainingUnpaidVatAndSurtax.toFixed(2)}**（《增值税法实施条例》第44条法定申报期至 **${meta.naturalPersonVatDeadline}** 前，期内 0 滞纳金）`);

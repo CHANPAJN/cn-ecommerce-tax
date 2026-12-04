@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * xianyu-tax — Deterministic CLI for 2026 China E-commerce Seller Tax Calculation
+ * cn-tax — Deterministic CLI for 2026 China E-commerce Seller Tax Calculation
  * Zero external dependencies. 100% local offline execution.
  */
 
@@ -55,10 +55,10 @@ function printHelp() {
   console.log(`2026 中国个人电商与个体工商户新规税务精算命令行工具 (100% 本地离线)
 
 用法:
-  node cli/xianyu-tax.mjs analyze <订单表.csv> [选项]
-  node cli/xianyu-tax.mjs optimize-deduction --profit <经营毛利> --wage <年税前工资> [选项]
-  node cli/xianyu-tax.mjs check-invoices --orders <净单数> --sales <净销额> --purchase-inv <进货票> --freight-inv <运费票>
-  node cli/xianyu-tax.mjs demo [--json]
+  node cli/cn-tax.mjs analyze <订单表.csv> [选项]
+  node cli/cn-tax.mjs optimize-deduction --profit <经营毛利> --wage <年税前工资> [选项]
+  node cli/cn-tax.mjs check-invoices --orders <净单数> --sales <净销额> --purchase-inv <进货票> --freight-inv <运费票>
+  node cli/cn-tax.mjs demo [--json]
 
 analyze 核心选项:
   --cutoff <YYYY-MM-DD>          换办个体工商户营业执照前的最后一天 (按确认收货时间切分)
@@ -190,7 +190,7 @@ function main() {
   if (cmd === 'analyze') {
     const csvFile = positional[1];
     if (!csvFile) {
-      throw new Error('请指定订单 CSV 文件路径，例如: node cli/xianyu-tax.mjs analyze orders.csv --cutoff 2026-10-15');
+      throw new Error('请指定订单 CSV 文件路径，例如: node cli/cn-tax.mjs analyze orders.csv --cutoff 2026-10-15');
     }
     runAnalyze(csvFile, flags);
     return;

@@ -1,21 +1,22 @@
 {
-  "name": "xianyu-tax-skill",
+  "name": "cn-ecommerce-tax",
   "version": "1.0.0",
   "description": "中国个人电商与个体工商户 2026 新规税务确定性精算引擎 · 单文件离线工作台与 AI Agent Skill",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CHANPAJN/xianyu-tax-skill.git"
+    "url": "git+https://github.com/CHANPAJN/cn-ecommerce-tax.git"
   },
-  "homepage": "https://github.com/CHANPAJN/xianyu-tax-skill#readme",
+  "homepage": "https://github.com/CHANPAJN/cn-ecommerce-tax#readme",
   "bin": {
-    "xianyu-tax": "./cli/xianyu-tax.mjs"
+    "cn-tax": "./cli/cn-tax.mjs"
   },
   "files": [
     "SKILL.md",
     "README.md",
     "LICENSE",
+    "docs/",
     "src/",
     "cli/",
     "scripts/",
@@ -28,16 +29,17 @@
     "test": "node --test test/*.test.mjs"
   },
   "keywords": [
+    "china-tax",
+    "ecommerce-accounting",
+    "vat-2026",
+    "sole-proprietor",
     "agent-skill",
     "claude-code",
     "antigravity",
-    "xianyu",
-    "goofish",
     "taobao",
-    "china-tax",
-    "vat-2026",
-    "sole-proprietor",
-    "ecommerce-accounting"
+    "douyin",
+    "pinduoduo",
+    "xianyu"
   ],
   "engines": {
     "node": ">=18.0.0"

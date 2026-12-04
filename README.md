@@ -1,8 +1,10 @@
-# 中国个人电商与个体工商户 2026 新规税务精算引擎
+# 中国个人电商与个体工商户 2026 新规税务精算引擎 (`cn-ecommerce-tax`)
 
 零第三方依赖、**100% 本地离线运行的电商税务确定性精算命令行工具、单文件可视化工作台与 AI Agent Skill**。
 
 不联网、不上传任何财务账单。导入电商后台导出的订单明细 CSV，1 秒算清**「自然人切新个体户换照分界收入 + 2026 新《增值税法》按日 1,000 元免税日剔除 + 个税《经营所得 A/B 表》防重计核验 + 年度 6 万免征额跨税率最优分配 + 进货与运费发票合规体检」**，一键导出 3 张标准 UTF-8-BOM 税务备查底稿。
+
+![单文件离线税务精算台预览](./docs/preview.png)
 
 ---
 
@@ -13,7 +15,7 @@
 1. **年中补办个体户营业执照，前后订单怎么切分？**
    平台按季度向税务机关报送的是 **`确认收货结算时间（confirm_time）`** 净销售额，而非店铺后台默认展示的下单付款时间。换照分界日如果按下单时间切分，算出来的金额永远与税务局预填数据对不上。
 2. **2026 新《增值税法》按日 1,000 元免税日怎么剔除？办照前后到底差多少钱？**
-   未办照自然人销售货物，单日不含税销售额未满 `¥1,000.00` 免征增值税（在 1% 征收率下，单日含税净额在 `¥1,000.00 ~ ¥1,009.99` 之间经价税分离后不含税销售额其实不到 1,000 元，整日全免）；且自然人按次纳税的法定清缴期截至**次年 6 月 30 日前**（期内 0 滞纳金）。办理个体户执照后则直接适用**季度 30 万元免征增值税**。手工从上千笔订单中逐日筛查极易漏剔。
+   依《财政部 税务总局公告 2026 年第 10 号》第一条及第三条第三项第 6 目（原《2023 年第 19 号公告》自 2026-01-01 起停止执行），未办照自然人销售货物按次（日）不含税销售额未满 `¥1,000.00` 免征增值税（在 `1%` 征收率下，单日含税净额在 `¥1,000.00 ~ ¥1,009.99` 之间经价税分离后不含税销售额其实不到 1,000 元，整日全免）；且依《增值税法实施条例》第四十四条，按次纳税法定清缴期截至**次年 6 月 30 日前**（期内 0 滞纳金）。办理个体户执照后则直接适用**季度 30 万元免征增值税**。手工从上千笔订单中逐日筛查极易漏剔。
 3. **个税《其他经营所得 A/B 表》旧值残留导致重复计税**
    平台将前几个季度销售额同步进「平台销售货物收入」栏后，个人所得税 App 进入计税页时，仍会自动继承上期手工填在「其他收入」框里的旧金额。填报前若未手动清零，前期流水就会被白白重复计税两遍。同时，有外部工资收入的兼职经营者，还需跨 7 级综合所得税率表与 5 级经营所得税率表精确测算年度 **`¥60,000` 基本减除费用**放在哪一侧总税负最低。
 4. **多店铺混开发票触发单均运费与进销倒挂预警**
@@ -48,14 +50,14 @@ web/index.html
 ### 方式二：命令行直接运行（需 Node.js >= 18，零第三方依赖）
 
 ```bash
-git clone https://github.com/CHANPAJN/xianyu-tax-skill.git
-cd xianyu-tax-skill
+git clone https://github.com/CHANPAJN/cn-ecommerce-tax.git
+cd cn-ecommerce-tax
 
 # 1. 运行内置 2026 仿真示例账本输出完整报告
-node cli/xianyu-tax.mjs demo
+node cli/cn-tax.mjs demo
 
 # 2. 核算本地导出的订单 CSV，并导出 3 张税务备查 CSV 底稿
-node cli/xianyu-tax.mjs analyze ./my-orders-2026.csv \
+node cli/cn-tax.mjs analyze ./my-orders-2026.csv \
   --cutoff 2026-10-15 \
   --plat-income "16660.00,16776.00,18370.00" \
   --prev-other-residual 12500 \
@@ -68,10 +70,10 @@ node cli/xianyu-tax.mjs analyze ./my-orders-2026.csv \
   --export-dir ./tax-working-papers
 
 # 3. 单独测算年度 60,000 元基本减除额放「工资综合所得」还是「网店经营所得」最省钱
-node cli/xianyu-tax.mjs optimize-deduction --profit 85000 --wage 150000 --social 24000 --special 12000 --sole-proprietor
+node cli/cn-tax.mjs optimize-deduction --profit 85000 --wage 150000 --social 24000 --special 12000 --sole-proprietor
 
 # 4. 单独检查采购进货发票与快递运费发票指标
-node cli/xianyu-tax.mjs check-invoices --orders 1200 --sales 260000 --purchase-inv 225000 --freight-inv 9600
+node cli/cn-tax.mjs check-invoices --orders 1200 --sales 260000 --purchase-inv 225000 --freight-inv 9600
 ```
 
 ### 方式三：作为 AI Agent Skill 挂载（支持 Antigravity / Claude Code / Cursor）
@@ -80,10 +82,10 @@ node cli/xianyu-tax.mjs check-invoices --orders 1200 --sales 260000 --purchase-i
 
 ```bash
 # Google Antigravity
-cp -r ../xianyu-tax-skill ~/.gemini/config/skills/xianyu-tax-skill
+cp -r ../cn-ecommerce-tax ~/.gemini/config/skills/cn-ecommerce-tax
 
 # Claude Code
-cp -r ../xianyu-tax-skill ~/.claude/skills/xianyu-tax-skill
+cp -r ../cn-ecommerce-tax ~/.claude/skills/cn-ecommerce-tax
 ```
 
 ---

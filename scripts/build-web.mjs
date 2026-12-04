@@ -1236,7 +1236,7 @@ ${exporterSrc}
       showToast('已生成并导出 3 份 UTF-8-BOM 税务备查 CSV 底稿');
     }
 
-    function loadSampleData() {
+    function loadSampleData(silent) {
       document.getElementById('cutoffInput').value = EMBEDDED_SAMPLE_CONFIG.cutoffDate;
       document.getElementById('platIncomeInput').value = EMBEDDED_SAMPLE_CONFIG.platformReportedQuarters.join(', ');
       document.getElementById('residualInput').value = EMBEDDED_SAMPLE_CONFIG.previousOtherIncomeResidual;
@@ -1250,7 +1250,9 @@ ${exporterSrc}
       state.parsedCsv = parseOrderCsv(EMBEDDED_SAMPLE_CSV);
       state.fileName = 'sample-orders-2026.csv';
       recomputeAndRender();
-      showToast('已加载 2026 仿真示例账本（全部计算均在本地完成）');
+      if (silent !== true) {
+        showToast('已加载 2026 仿真示例账本（全部计算均在本地完成）');
+      }
     }
 
     function handleUploadedFile(file) {
@@ -1271,8 +1273,8 @@ ${exporterSrc}
     }
 
     // Bind UI Events
-    document.getElementById('loadSampleBtn').addEventListener('click', loadSampleData);
-    document.getElementById('emptySampleBtn').addEventListener('click', loadSampleData);
+    document.getElementById('loadSampleBtn').addEventListener('click', () => loadSampleData(false));
+    document.getElementById('emptySampleBtn').addEventListener('click', () => loadSampleData(false));
     document.getElementById('emptyImportBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       document.getElementById('csvFileInput').click();
@@ -1353,7 +1355,7 @@ ${exporterSrc}
 
     // Auto-load synthetic demo if ?demo=1 is passed (handy for instant preview & visual QA)
     if (location.search.includes('demo=1')) {
-      loadSampleData();
+      loadSampleData(location.search.includes('quiet=1'));
     }
   </script>
 </body>
