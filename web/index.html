@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国个人网店 / 个体户 2026 新规税务精算台 · Xianyu Tax Skill</title>
+  <style>
+    :root {
+      --bg-page: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --bg-hover: #EBEEF2;
+      --border-main: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --positive-text: #15803D;
+      --positive-bg: #F0FDF4;
+      --positive-border: #BBF7D0;
+      --danger-text: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warn-text: #92400E;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --font-ui: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --radius-card: 10px;
+      --radius-ctrl: 7px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Top Navigation Bar (Single Primary CTA State Machine) */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-main);
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .offline-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--radius-ctrl);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--radius-ctrl);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 400;
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      height: 32px;
+      padding: 2px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-ctrl);
+      align-items: center;
+    }
+
+    .seg-btn {
+      height: 26px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      border-radius: 5px;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    }
+
+    /* Main Grid Layout */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-card);
+    }
+
+    .sidebar-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-head {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-main);
+    }
+
+    .field-group:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .group-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-main);
+      background: var(--bg-card);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Dropzone Empty State */
+    .drop-empty {
+      padding: 48px 32px;
+      text-align: center;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .drop-empty.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .drop-desc {
+      max-width: 560px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .kpi-value.saving {
+      color: var(--positive-text);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Notice Banner */
+    .banner {
+      padding: 11px 14px;
+      border-radius: var(--radius-ctrl);
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .banner-positive {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      color: var(--positive-text);
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* Main Content Card & View Tabs */
+    .main-card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      height: 34px;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-ctrl);
+      gap: 2px;
+    }
+
+    .tab-item {
+      height: 26px;
+      padding: 0 13px;
+      border: none;
+      background: transparent;
+      border-radius: 5px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tab-item.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .sub-block + .sub-block {
+      margin-top: 22px;
+    }
+
+    .sub-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-ctrl);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 400;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-main);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-main);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-neutral {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-highlight {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    td.nowrap {
+      white-space: nowrap;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .compare-box {
+      padding: 14px 16px;
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-ctrl);
+      background: var(--bg-card);
+    }
+
+    .compare-box.recommended {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .kv-key { color: var(--text-secondary); }
+    .kv-val { font-variant-numeric: tabular-nums; color: var(--text-primary); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      background: #111827;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: var(--radius-ctrl);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt" style="display:none" />
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="12" y2="16"></line>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" id="uiBrandTitle">中国个人网店 / 个体户 2026 新规税务精算台</div>
+      </div>
+      <span class="offline-pill" id="uiOfflineBadge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span id="uiOfflineText">纯本地离线核算 · 零网络请求</span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="seg-group" role="group" aria-label="Language Switch">
+        <button type="button" class="seg-btn active" id="langZhBtn">中文</button>
+        <button type="button" class="seg-btn" id="langEnBtn">EN</button>
+      </div>
+      <button type="button" class="btn" id="loadSampleBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span id="uiSampleBtnText">体验仿真示例账本</span>
+      </button>
+      <button type="button" class="btn" id="reimportBtn" style="display:none">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span id="uiReimportText">更换订单表</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="primaryActionBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="uiPrimaryBtnText">导入订单 CSV</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Parameter Control Sidebar -->
+    <aside class="card sidebar-panel">
+      <div class="section-head">
+        <span id="uiParamTitle">精算参数配置</span>
+        <span class="tag-neutral tnum" id="fileMetaTag">待导入数据</span>
+      </div>
+
+      <div class="field-group">
+        <div class="group-caption" id="grpSplitTitle">1. 换照分界与增值税地区</div>
+        <div class="form-row">
+          <label for="cutoffInput">
+            <span id="lblCutoff">个体户亮照前最后一天 (确认收货口径)</span>
+            <a href="#clear" id="clearCutoffLink" style="color:var(--accent);text-decoration:none;">清空</a>
+          </label>
+          <input type="date" id="cutoffInput" value="2026-10-15" />
+          <div class="hint-text" id="hintCutoff">该日 23:59:59 前按自然人日满 1000 元计税，次日起转新个体户季 30 万免税。</div>
+        </div>
+        <div class="form-row">
+          <label><span id="lblSurtax">附加税减半地区档位</span></label>
+          <div class="seg-group" style="width:100%">
+            <button type="button" class="seg-btn active" data-surtax="county" style="flex:1">县城/镇 (5%)</button>
+            <button type="button" class="seg-btn" data-surtax="urban" style="flex:1">市区 (6%)</button>
+            <button type="button" class="seg-btn" data-surtax="rural" style="flex:1">其他 (3%)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="group-caption" id="grpFormATitle">2. 个税 A/B 表与成本核定</div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="costRateInput"><span id="lblCostRate">综合成本率 (%)</span></label>
+            <input type="number" id="costRateInput" min="0" max="100" step="0.1" value="90.0" />
+          </div>
+          <div class="form-row">
+            <label for="residualInput"><span id="lblResidual">上期其他收入残留(元)</span></label>
+            <input type="number" id="residualInput" min="0" step="100" value="12500" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="platIncomeInput"><span id="lblPlatIncome">税局端已同步季度净额 (逗号分隔，留空自动估算)</span></label>
+          <input type="text" id="platIncomeInput" placeholder="例如: 16660, 16776, 18370" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="group-caption" id="grpWageTitle">3. 外部工资与 6 万免征额分配</div>
+        <div class="form-row">
+          <label for="wageInput"><span id="lblWage">全年外部单位税前工资 (元)</span></label>
+          <input type="number" id="wageInput" min="0" step="1000" value="144000" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="socialInput"><span id="lblSocial">三险一金个人部分</span></label>
+            <input type="number" id="socialInput" min="0" step="500" value="21600" />
+          </div>
+          <div class="form-row">
+            <label for="specialInput"><span id="lblSpecial">专项附加扣除全年</span></label>
+            <input type="number" id="specialInput" min="0" step="1000" value="18000" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="group-caption" id="grpInvTitle">4. 进货票与运费票合规体检</div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="purchaseInvInput"><span id="lblPurchaseInv">采购进货普票(元)</span></label>
+            <input type="number" id="purchaseInvInput" min="0" step="500" value="82800" />
+          </div>
+          <div class="form-row">
+            <label for="freightInvInput"><span id="lblFreightInv">快递物流普票(元)</span></label>
+            <input type="number" id="freightInvInput" min="0" step="10" value="238" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Workbench Stage -->
+    <section id="stageContainer">
+      <!-- Empty Dropzone State -->
+      <div class="drop-empty" id="emptyDropzone">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="12" y1="18" x2="12" y2="12"></line>
+          <line x1="9" y1="15" x2="15" y2="15"></line>
+        </svg>
+        <div class="drop-title" id="uiDropTitle">拖入闲鱼 / 闲管家 / 千牛 / 拼多多 / 抖店导出订单 CSV</div>
+        <div class="drop-desc" id="uiDropDesc">
+          自动兼容 UTF-8 与 Windows GBK/GB18030 编码，按确认收货口径切分「个人身份段」与「新个体工商户段」，剔除单日未满 1,000 元免税日并输出税务备查底稿。所有计算 100% 在本地浏览器内存完成。
+        </div>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button type="button" class="btn btn-primary" id="emptyImportBtn">选择本地订单 CSV</button>
+          <button type="button" class="btn" id="emptySampleBtn">一键加载 2026 仿真示例账本</button>
+        </div>
+      </div>
+
+      <!-- Loaded Dashboard State -->
+      <div id="dashboardContent" style="display:none">
+        <div id="alertBannerSlot"></div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">
+              <span id="kpi1Label">自然人待缴增值税及附加</span>
+              <span class="tag-neutral tnum" id="kpi1Tag">日1000起征</span>
+            </div>
+            <div class="kpi-value tnum" id="kpi1Value">¥0.00</div>
+            <div class="kpi-sub tnum" id="kpi1Sub">免税0天 · 法定期限至次年06-30</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-label">
+              <span id="kpi2Label">办个体户执照已省增值税</span>
+              <span class="tag-highlight tnum" id="kpi2Tag">季30万免征</span>
+            </div>
+            <div class="kpi-value saving tnum" id="kpi2Value">¥0.00</div>
+            <div class="kpi-sub tnum" id="kpi2Sub">若年初即办照全年可省 ¥0.00</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-label">
+              <span id="kpi3Label">A表「其他收入」应填值</span>
+              <span class="tag-neutral tnum" id="kpi3Tag">防重计核验</span>
+            </div>
+            <div class="kpi-value tnum" id="kpi3Value">¥0.00</div>
+            <div class="kpi-sub tnum" id="kpi3Sub">必先清空上期残留旧值</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-label">
+              <span id="kpi4Label">6万免征额最优省税差额</span>
+              <span class="tag-neutral tnum" id="kpi4Tag">运费合规</span>
+            </div>
+            <div class="kpi-value saving tnum" id="kpi4Value">¥0.00</div>
+            <div class="kpi-sub tnum" id="kpi4Sub">放工资侧 vs 放网店侧对比</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="main-card-header">
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-item active" data-tab="overview" id="tabBtnOverview">分界与双口径总表</button>
+              <button type="button" class="tab-item" data-tab="dailyvat" id="tabBtnDaily">按日1000元增值税台账</button>
+              <button type="button" class="tab-item" data-tab="deduct" id="tabBtnDeduct">6万免征额与发票体检</button>
+              <button type="button" class="tab-item" data-tab="orders" id="tabBtnOrders">完结订单备查明细</button>
+            </div>
+            <div class="hint-text tnum" id="summaryRightNote"></div>
+          </div>
+
+          <!-- Tab 1: Overview & Dual Caliber & Form A -->
+          <div class="panel-body" id="tabPanelOverview">
+            <div class="sub-block">
+              <div class="sub-title">
+                <span>个人身份阶段 vs 新个体工商户阶段切分总表（按确认收货口径）</span>
+                <span class="tag-neutral">依据《2025年第15号公告》报送口径</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>纳税主体阶段</th>
+                      <th>覆盖日期区间</th>
+                      <th class="num">确认收货单数</th>
+                      <th class="num">含税实付总额</th>
+                      <th class="num">售后退款</th>
+                      <th class="num">确认收货净销售额</th>
+                      <th>适用增值税规则</th>
+                    </tr>
+                  </thead>
+                  <tbody id="splitTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-title">
+                <span>个人所得税《其他经营所得（A表）》第 2 步计税信息精确填报单</span>
+                <span class="tag-neutral tnum" id="formAPeriodBadge"></span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>个税 App 填报栏位</th>
+                      <th class="num">精确应填金额</th>
+                      <th>防重计与合规填报要点</th>
+                    </tr>
+                  </thead>
+                  <tbody id="formATableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-title">
+                <span>季度双口径交叉对账表（解释后台下单流水与税局预填数差异）</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>季度</th>
+                      <th class="num">确认收货笔数</th>
+                      <th class="num">确认收货净额 (税局预填口径)</th>
+                      <th class="num">下单付款笔数</th>
+                      <th class="num">下单时间净额</th>
+                      <th class="num">跨季口径差额</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quarterDualBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Daily 1,000 CNY VAT Threshold Ledger -->
+          <div class="panel-body" id="tabPanelDaily" style="display:none">
+            <div class="sub-title">
+              <span>2026 新《增值税法》亮照前自然人按日 1,000 元（不含税）起征点筛查明细</span>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" data-dayfilter="all">全部成交日</button>
+                <button type="button" class="seg-btn" data-dayfilter="exempt">仅看免税日(&lt;1000)</button>
+                <button type="button" class="seg-btn" data-dayfilter="taxable">仅看应税日(&ge;1000)</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>确认收货日期</th>
+                    <th>季度</th>
+                    <th class="num">当日单数</th>
+                    <th class="num">含税净销售额</th>
+                    <th class="num">折算不含税销售额</th>
+                    <th>起征点判定</th>
+                    <th class="num">应纳增值税(1%)</th>
+                    <th class="num">减半附加税</th>
+                    <th class="num">当日税费合计</th>
+                  </tr>
+                </thead>
+                <tbody id="dailyVatBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: 60k Basic Deduction Optimizer & Invoice Compliance -->
+          <div class="panel-body" id="tabPanelDeduct" style="display:none">
+            <div class="sub-block">
+              <div class="sub-title">
+                <span>年度 60,000 元基本减除额跨税目最优分配器（外部工资综合所得 vs 网店经营所得）</span>
+                <span class="tag-highlight" id="deductBestBadge"></span>
+              </div>
+              <div class="compare-grid" id="deductCompareGrid"></div>
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-title">
+                <span>多店进货票 / 运费票金税指标合规体检（单均运费 ÷ 净单数防串票预警）</span>
+                <span class="tag-neutral tnum" id="freightStatusBadge"></span>
+              </div>
+              <div id="invoiceAlertsBox" style="margin-bottom:12px;"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>核验维度</th>
+                      <th class="num">当前核算数值</th>
+                      <th>合规参考范围</th>
+                      <th>体检结论</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoiceCheckBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Completed Order Audit Trail -->
+          <div class="panel-body" id="tabPanelOrders" style="display:none">
+            <div class="sub-title">
+              <span>已确认收货有效订单备查明细表</span>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" data-ordfilter="all">全部阶段</button>
+                <button type="button" class="seg-btn" data-ordfilter="pre">亮照前·自然人段</button>
+                <button type="button" class="seg-btn" data-ordfilter="post">亮照后·新个体户段</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>归属主体阶段</th>
+                    <th>确认收货时间</th>
+                    <th>订单编号</th>
+                    <th>店铺账号</th>
+                    <th>商品名称</th>
+                    <th class="num">实付金额</th>
+                    <th class="num">退款</th>
+                    <th class="num">净成交额</th>
+                    <th>物流承运</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // === Embedded Isomorphic Tax Engine (100% identical to src/) ===
+/**
+ * Zero-dependency E-commerce Order CSV/TSV Adaptive Parser
+ * Supports UTF-8 (with/without BOM) & GB18030/GBK auto-detection,
+ * Excel anti-scientific-notation wrappers (="123", \t123, '123),
+ * and multi-platform header mapping (Xianyu, Goofish Pro, Taobao/Qianniu, Pinduoduo, Douyin, Generic).
+ */
+
+const HEADER_RULES = {
+  orderNo: [
+    '订单编号', '主订单编号', '订单号', '子订单编号', '闲鱼订单号', '平台订单号',
+    'order_no', 'order_id', 'orderno', 'tid'
+  ],
+  shopName: [
+    '店铺名称', '卖家账号', '卖家昵称', '店铺', '账号名称', '闲鱼号', '所属店铺',
+    'seller_name', 'shop_name', 'shop', 'account'
+  ],
+  itemTitle: [
+    '商品标题', '宝贝标题', '商品名称', '货品名称', '宝贝名称',
+    'item_title', 'product_name', 'title'
+  ],
+  status: [
+    '订单状态', '交易状态', '状态', '售后状态_订单状态',
+    'order_status', 'status', 'trade_status'
+  ],
+  orderTime: [
+    '下单时间', '订单创建时间', '创建时间', '拍下时间', '付款时间', '支付时间',
+    'order_time', 'created_at', 'create_time', 'pay_time'
+  ],
+  confirmTime: [
+    '确认收货时间', '交易成功时间', '完成时间', '结算时间', '订单完成时间', '打款时间', '收货时间',
+    'confirm_time', 'finish_time', 'settled_at', 'complete_time'
+  ],
+  grossAmount: [
+    '买家实付金额', '买家实际支付金额', '实付金额', '实付(元)', '实付', '订单实付金额',
+    '支付金额', '总金额', '成交金额', '含税销售额', '应付金额',
+    'pay_amount', 'gross_amount', 'paid_amount', 'total_amount'
+  ],
+  refundAmount: [
+    '退款金额', '售后退款金额', '退款(元)', '已退金额', '退货退款金额',
+    'refund_amount', 'refund'
+  ],
+  netAmount: [
+    '净收入', '净收(元)', '确认收货净额', '结算金额', '商家实收', '实收金额', '到账金额', '净销售额',
+    'net_amount', 'settled_amount', 'seller_received'
+  ],
+  platformFee: [
+    '软件服务费', '基础服务费', '平台服务费', '技术服务费', '佣金', '交易手续费',
+    'platform_fee', 'service_fee', 'commission'
+  ],
+  expressName: [
+    '快递公司', '物流公司', '承运商', '发货物流公司',
+    'express_name', 'carrier', 'logistics_company'
+  ],
+  waybillNo: [
+    '运单号', '快递单号', '物流单号', '发货单号',
+    'waybill_no', 'tracking_no', 'express_no'
+  ]
+};
+
+const COMPLETED_STATUS_KEYWORDS = [
+  '22',
+  '交易成功',
+  '已确认收货',
+  '买家已确认收货',
+  '已完成',
+  '已结算',
+  '已完结',
+  '订单完成',
+  'success',
+  'completed',
+  'settled',
+  'finished'
+];
+
+const EXCLUDED_STATUS_KEYWORDS = [
+  '关闭',
+  '取消',
+  '待付款',
+  '未付款',
+  '待发货',
+  '待收货',
+  '已发货',
+  '退款成功',
+  '全额退款',
+  'closed',
+  'cancelled',
+  'canceled',
+  'pending',
+  'unpaid',
+  'shipped'
+];
+
+/**
+ * Decode raw CSV bytes with automatic UTF-8 / GB18030 detection.
+ * @param {Uint8Array | ArrayBuffer | string} input
+ * @returns {{ text: string, encoding: string }}
+ */
+function decodeCsvBuffer(input) {
+  if (typeof input === 'string') {
+    const cleaned = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input;
+    return { text: cleaned, encoding: 'utf-8' };
+  }
+  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    const dec = new TextDecoder('utf-8');
+    return { text: dec.decode(bytes.subarray(3)), encoding: 'utf-8-bom' };
+  }
+  try {
+    const utf8 = new TextDecoder('utf-8', { fatal: true });
+    return { text: utf8.decode(bytes), encoding: 'utf-8' };
+  } catch {
+    const gbk = new TextDecoder('gb18030');
+    return { text: gbk.decode(bytes), encoding: 'gb18030' };
+  }
+}
+
+/**
+ * Strip Excel export wrappers such as ="2026...", \t2026..., or '2026...
+ * @param {string} raw
+ * @returns {string}
+ */
+function cleanCellText(raw) {
+  if (raw == null) return '';
+  let s = String(raw).trim();
+  if (s.startsWith('="') && s.endsWith('"')) {
+    s = s.slice(2, -1);
+  } else if (s.startsWith('"') && s.endsWith('"') && s.length >= 2) {
+    s = s.slice(1, -1).replace(/""/g, '"');
+  }
+  if (s.startsWith('\t')) s = s.slice(1);
+  if (s.startsWith("'") && /^'\d/.test(s)) s = s.slice(1);
+  return s.trim();
+}
+
+/**
+ * Parse RFC-4180 CSV or TSV text into 2D string rows.
+ * @param {string} text
+ * @returns {{ rows: string[][], delimiter: string }}
+ */
+function parseDelimitedRows(text) {
+  const firstNewline = text.indexOf('\n');
+  const firstLine = firstNewline === -1 ? text : text.slice(0, firstNewline);
+  const commaCount = (firstLine.match(/,/g) || []).length;
+  const tabCount = (firstLine.match(/\t/g) || []).length;
+  const delimiter = tabCount > commaCount && tabCount >= 2 ? '\t' : ',';
+
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      // Handle Excel ="..." formula cells seamlessly
+      if (field === '=') {
+        field = '';
+        inQuotes = true;
+      } else if (field.length === 0) {
+        inQuotes = true;
+      } else {
+        field += ch;
+      }
+    } else if (ch === delimiter) {
+      row.push(cleanCellText(field));
+      field = '';
+    } else if (ch === '\r') {
+      if (text[i + 1] === '\n') i++;
+      row.push(cleanCellText(field));
+      field = '';
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
+    } else if (ch === '\n') {
+      row.push(cleanCellText(field));
+      field = '';
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
+    } else {
+      field += ch;
+    }
+  }
+
+  if (field.length > 0 || row.length > 0) {
+    row.push(cleanCellText(field));
+    if (row.some((c) => c !== '')) rows.push(row);
+  }
+
+  return { rows, delimiter };
+}
+
+/**
+ * Parse currency text into integer cents without floating-point drift.
+ * @param {string | number} raw
+ * @returns {number}
+ */
+function parseMoneyToCents(raw) {
+  if (typeof raw === 'number') {
+    return Number.isFinite(raw) ? Math.round(raw * 100) : 0;
+  }
+  const s = cleanCellText(raw);
+  if (!s || s === '-' || s === '--' || s === '无') return 0;
+  const normalized = s.replace(/[¥￥$,，元\s]/g, '');
+  if (!normalized) return 0;
+  const sign = normalized.startsWith('-') ? -1 : 1;
+  const unsigned = normalized.replace(/^[+-]/, '');
+  if (!/^\d+(?:\.\d+)?$/.test(unsigned)) {
+    const num = Number(normalized);
+    return Number.isFinite(num) ? Math.round(num * 100) : 0;
+  }
+  const [intPart, fracPart = ''] = unsigned.split('.');
+  const paddedFrac = (fracPart + '000').slice(0, 3);
+  const cents = Number(intPart) * 100 + Math.round(Number(paddedFrac) / 10);
+  return sign * cents;
+}
+
+/**
+ * Parse date/time text or Unix epoch into standardized China Standard Time (UTC+8) date components.
+ * Using explicit string extraction when possible guarantees identical calendar dates across timezones.
+ * @param {string | number} raw
+ * @returns {{ isoDate: string, isoDateTime: string, epochMs: number, quarter: string, year: number, month: number } | null}
+ */
+function parseChinaDateTime(raw) {
+  const s = cleanCellText(raw);
+  if (!s || s === '-' || s === '--' || s === '0') return null;
+
+  // Unix timestamp (seconds or milliseconds)
+  if (/^\d{10}$/.test(s) || /^\d{13}$/.test(s)) {
+    const ms = s.length === 10 ? Number(s) * 1000 : Number(s);
+    if (ms <= 0) return null;
+    // Shift to UTC+8 to read exact Beijing calendar day regardless of host OS timezone
+    const cst = new Date(ms + 8 * 3600 * 1000);
+    const y = cst.getUTCFullYear();
+    const m = cst.getUTCMonth() + 1;
+    const d = cst.getUTCDate();
+    const hh = String(cst.getUTCHours()).padStart(2, '0');
+    const mm = String(cst.getUTCMinutes()).padStart(2, '0');
+    const ss = String(cst.getUTCSeconds()).padStart(2, '0');
+    const isoDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const q = Math.floor((m - 1) / 3) + 1;
+    return {
+      isoDate,
+      isoDateTime: `${isoDate} ${hh}:${mm}:${ss}`,
+      epochMs: ms,
+      quarter: `${y}-Q${q}`,
+      year: y,
+      month: m
+    };
+  }
+
+  // Standard date strings: 2026-10-13 14:22:05, 2026/10/13 14:22, 2026年10月13日, etc.
+  const match = s.match(
+    /^(\d{4})[-/年.](\d{1,2})[-/月.](\d{1,2})日?(?:[T\s]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/
+  );
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = match[4] != null ? Number(match[4]) : 12;
+  const minute = match[5] != null ? Number(match[5]) : 0;
+  const second = match[6] != null ? Number(match[6]) : 0;
+
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  const isoDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const isoDateTime = `${isoDate} ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
+  const epochMs = Date.UTC(year, month - 1, day, hour - 8, minute, second);
+  const q = Math.floor((month - 1) / 3) + 1;
+
+  return {
+    isoDate,
+    isoDateTime,
+    epochMs,
+    quarter: `${year}-Q${q}`,
+    year,
+    month
+  };
+}
+
+/**
+ * Detect column mapping from header row.
+ * @param {string[]} headers
+ * @param {Record<string, string>} [customMap]
+ */
+function mapHeaders(headers, customMap = {}) {
+  const normalizedHeaders = headers.map((h) =>
+    cleanCellText(h)
+      .replace(/\s+/g, '')
+      .replace(/（.*?）|\(.*?\)/g, (m) => m)
+  );
+  const lowerHeaders = normalizedHeaders.map((h) => h.toLowerCase());
+  const mapping = {};
+
+  for (const [field, candidates] of Object.entries(HEADER_RULES)) {
+    if (customMap[field]) {
+      const idx = headers.findIndex((h) => cleanCellText(h) === customMap[field]);
+      if (idx !== -1) {
+        mapping[field] = idx;
+        continue;
+      }
+    }
+
+    let foundIdx = -1;
+    // Exact match first
+    for (const cand of candidates) {
+      const target = cand.toLowerCase();
+      foundIdx = lowerHeaders.findIndex((h) => h === target);
+      if (foundIdx !== -1) break;
+    }
+    // Substring match fallback
+    if (foundIdx === -1) {
+      for (const cand of candidates) {
+        if (cand.length < 2) continue;
+        const target = cand.toLowerCase();
+        foundIdx = lowerHeaders.findIndex((h) => h.includes(target));
+        if (foundIdx !== -1) break;
+      }
+    }
+    mapping[field] = foundIdx;
+  }
+
+  return mapping;
+}
+
+function classifyOrderStatus(statusText, hasStatusCol, confirmDt, netCents) {
+  if (!hasStatusCol) {
+    return netCents > 0 && confirmDt !== null;
+  }
+  const s = cleanCellText(statusText).toLowerCase();
+  if (!s) return confirmDt !== null && netCents > 0;
+
+  for (const ex of EXCLUDED_STATUS_KEYWORDS) {
+    if (s === ex || (ex.length >= 2 && s.includes(ex))) {
+      // Guard against "部分退款，交易成功" where the order is partially refunded yet completed
+      if (s.includes('交易成功') || s.includes('已完成') || s.includes('确认收货')) {
+        break;
+      }
+      return false;
+    }
+  }
+  for (const ok of COMPLETED_STATUS_KEYWORDS) {
+    if (s === ok || (ok.length >= 2 && s.includes(ok))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Parse an e-commerce CSV buffer or string into normalized order records.
+ * @param {Uint8Array | ArrayBuffer | string} rawInput
+ * @param {{ fallbackOrderTimeAsConfirm?: boolean, customHeaderMap?: Record<string, string> }} [options]
+ */
+function parseOrderCsv(rawInput, options = {}) {
+  const { fallbackOrderTimeAsConfirm = false, customHeaderMap = {} } = options;
+  const { text, encoding } = decodeCsvBuffer(rawInput);
+  const { rows, delimiter } = parseDelimitedRows(text);
+
+  if (rows.length === 0) {
+    throw new Error('CSV 文件为空，未检测到表头或订单数据。');
+  }
+
+  // Locate header row (skip optional top summary banner lines exported by Qianniu/Alipay)
+  let headerRowIdx = 0;
+  let mapping = mapHeaders(rows[0], customHeaderMap);
+  for (let i = 0; i < Math.min(rows.length, 10); i++) {
+    const candidateMap = mapHeaders(rows[i], customHeaderMap);
+    const hitCount = Object.values(candidateMap).filter((v) => v !== -1).length;
+    if (hitCount >= 2 && (candidateMap.grossAmount !== -1 || candidateMap.netAmount !== -1)) {
+      headerRowIdx = i;
+      mapping = candidateMap;
+      break;
+    }
+  }
+
+  if (mapping.grossAmount === -1 && mapping.netAmount === -1) {
+    throw new Error(
+      '未能识别订单金额列（支持：实付金额 / 买家实付金额 / 净收入 / 结算金额 / pay_amount / net_amount 等）。'
+    );
+  }
+  if (mapping.confirmTime === -1 && mapping.orderTime === -1) {
+    throw new Error(
+      '未能识别订单时间列（支持：确认收货时间 / 交易成功时间 / 完成时间 / 下单时间 / confirm_time 等）。'
+    );
+  }
+
+  const hasStatusCol = mapping.status !== -1;
+  const hasConfirmCol = mapping.confirmTime !== -1;
+  const orders = [];
+  const excludedReasons = {
+    notCompletedStatus: 0,
+    missingConfirmTime: 0,
+    zeroOrFullRefund: 0
+  };
+
+  for (let r = headerRowIdx + 1; r < rows.length; r++) {
+    const cols = rows[r];
+    if (!cols || cols.every((c) => !c)) continue;
+
+    const getCol = (idx) => (idx !== -1 && idx < cols.length ? cols[idx] : '');
+    const orderNo = getCol(mapping.orderNo) || `ROW-${r}`;
+    // Skip trailing summary/footer rows such as "合计" or "总计"
+    if (/^(合计|总计|汇总|total|summary)$/i.test(orderNo)) continue;
+
+    const shopName = getCol(mapping.shopName) || '默认店铺';
+    const itemTitle = getCol(mapping.itemTitle) || '';
+    const statusRaw = getCol(mapping.status);
+
+    const orderDt = parseChinaDateTime(getCol(mapping.orderTime));
+    let confirmDt = parseChinaDateTime(getCol(mapping.confirmTime));
+    let usedFallbackConfirm = false;
+    if (!confirmDt && (!hasConfirmCol || fallbackOrderTimeAsConfirm) && orderDt) {
+      confirmDt = orderDt;
+      usedFallbackConfirm = true;
+    }
+
+    const hasGross = mapping.grossAmount !== -1 && getCol(mapping.grossAmount) !== '';
+    const hasNet = mapping.netAmount !== -1 && getCol(mapping.netAmount) !== '';
+    const refundCents = Math.max(0, parseMoneyToCents(getCol(mapping.refundAmount)));
+    let grossCents = hasGross ? parseMoneyToCents(getCol(mapping.grossAmount)) : 0;
+    let netCents = hasNet ? parseMoneyToCents(getCol(mapping.netAmount)) : 0;
+
+    if (hasGross && !hasNet) {
+      netCents = Math.max(0, grossCents - refundCents);
+    } else if (!hasGross && hasNet) {
+      grossCents = netCents + refundCents;
+    }
+
+    const platformFeeRaw = getCol(mapping.platformFee);
+    const hasExplicitPlatformFee = platformFeeRaw !== '';
+    const platformFeeCents = hasExplicitPlatformFee ? Math.abs(parseMoneyToCents(platformFeeRaw)) : null;
+
+    const expressName = getCol(mapping.expressName);
+    const waybillNo = getCol(mapping.waybillNo);
+
+    const statusOk = classifyOrderStatus(statusRaw, hasStatusCol, confirmDt, netCents);
+    let isTaxableCompleted = true;
+    if (!statusOk) {
+      isTaxableCompleted = false;
+      excludedReasons.notCompletedStatus++;
+    } else if (!confirmDt) {
+      isTaxableCompleted = false;
+      excludedReasons.missingConfirmTime++;
+    } else if (netCents <= 0) {
+      isTaxableCompleted = false;
+      excludedReasons.zeroOrFullRefund++;
+    }
+
+    orders.push({
+      rowIndex: r + 1,
+      orderNo,
+      shopName,
+      itemTitle,
+      statusRaw,
+      isCompleted: isTaxableCompleted,
+      usedFallbackConfirm,
+      orderTime: orderDt,
+      confirmTime: confirmDt,
+      grossCents,
+      refundCents,
+      netCents,
+      platformFeeCents,
+      expressName,
+      waybillNo
+    });
+  }
+
+  const recognizedFields = Object.entries(mapping)
+    .filter(([, idx]) => idx !== -1)
+    .map(([field, idx]) => ({ field, columnIndex: idx, headerName: rows[headerRowIdx][idx] }));
+
+  return {
+    encoding,
+    delimiter,
+    headerRowIndex: headerRowIdx + 1,
+    recognizedFields,
+    hasConfirmColumn: hasConfirmCol,
+    totalRowsParsed: orders.length,
+    completedCount: orders.filter((o) => o.isCompleted).length,
+    excludedCount: orders.filter((o) => !o.isCompleted).length,
+    excludedReasons,
+    orders
+  };
+}
+
+/**
+ * Deterministic 2026 China E-commerce Seller Tax Calculation Engine
+ *
+ * Covers:
+ * 1. Individual (Natural Person) vs. Newly Registered Sole Proprietor cutoff splitting (by confirm_time)
+ * 2. 2026 VAT Law daily 1,000 CNY (tax-exclusive) threshold filter vs. quarterly 300,000 CNY exemption comparison
+ * 3. Individual Income Tax Form A/B anti-double-counting check & 60,000 CNY basic deduction global optimizer
+ * 4. Multi-shop purchase & freight invoice compliance self-audit (freight-per-order & margin inversion checks)
+ *
+ * Legal references:
+ * - PRC Value-Added Tax Law (effective 2026-01-01) & Implementation Regulations Art. 44
+ * - MOF & STA Announcement [2026] No. 10 (1,000 CNY daily per-occurrence threshold; 1% reduced VAT rate through 2027)
+ * - STA Announcement [2026] No. 4 (Natural person VAT administration)
+ * - State Council Decree No. 810 & STA Announcement [2025] No. 15 (Platform quarterly tax data reporting)
+ * - MOF & STA Announcement [2023] No. 12 (50% IIT reduction on sole proprietor taxable income <= 2,000,000 CNY through 2027)
+ */
+
+// 5-bracket progressive tax table for Operating Income (经营所得年度五级超额累进税率表)
+// [upperLimitYuan, rate, quickDeductionYuan]
+const OPERATING_IIT_BRACKETS = [
+  [30000, 0.05, 0],
+  [90000, 0.10, 1500],
+  [300000, 0.20, 10500],
+  [500000, 0.30, 40500],
+  [Infinity, 0.35, 65500]
+];
+
+// 7-bracket progressive tax table for Comprehensive Income (综合所得年度七级超额累进税率表)
+const COMPREHENSIVE_IIT_BRACKETS = [
+  [36000, 0.03, 0],
+  [144000, 0.10, 2520],
+  [300000, 0.20, 16920],
+  [420000, 0.25, 31920],
+  [660000, 0.30, 52920],
+  [960000, 0.35, 85920],
+  [Infinity, 0.45, 181920]
+];
+
+// Half-rate local surtax multipliers on VAT (六税两费减半后占增值税比例)
+const SURTAX_RATES = {
+  urban: 0.06,  // 市区: (城建7% + 教附3% + 地教2%) * 50% = 6%
+  county: 0.05, // 县城/镇: (城建5% + 教附3% + 地教2%) * 50% = 5%
+  rural: 0.03   // 不在市县镇: (城建1% + 教附3% + 地教2%) * 50% = 3%
+};
+
+function centsToYuan(cents) {
+  return Number((Math.round(cents) / 100).toFixed(2));
+}
+
+function yuanToCents(yuan) {
+  return Math.round(Number(yuan || 0) * 100);
+}
+
+function formatYuan(cents) {
+  const val = centsToYuan(cents);
+  const sign = val < 0 ? '-' : '';
+  const abs = Math.abs(val).toFixed(2);
+  const [intPart, decPart] = abs.split('.');
+  const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${sign}¥${withCommas}.${decPart}`;
+}
+
+/**
+ * Calculate annual Operating Income IIT (经营所得个人所得税).
+ * Supports sole proprietor 50% reduction on taxable income <= 2,000,000 CNY.
+ * @param {number} taxableIncomeYuan
+ * @param {{ soleProprietorHalfReduction?: boolean }} [opts]
+ */
+function calcOperatingIIT(taxableIncomeYuan, opts = {}) {
+  const { soleProprietorHalfReduction = false } = opts;
+  const income = Math.max(0, Number(taxableIncomeYuan) || 0);
+  if (income <= 0) {
+    return {
+      taxableIncome: 0,
+      grossTax: 0,
+      reductionAmount: 0,
+      netTax: 0,
+      marginalRate: 0.05,
+      quickDeduction: 0
+    };
+  }
+
+  let marginalRate = 0.35;
+  let quickDeduction = 65500;
+  for (const [limit, rate, qd] of OPERATING_IIT_BRACKETS) {
+    if (income <= limit) {
+      marginalRate = rate;
+      quickDeduction = qd;
+      break;
+    }
+  }
+
+  const grossTaxCents = Math.max(0, Math.round((income * marginalRate - quickDeduction) * 100));
+  let reductionCents = 0;
+
+  if (soleProprietorHalfReduction) {
+    // 财政部 税务总局公告2023年第12号: 个体工商户年应纳税所得额不超过200万元部分减半征收
+    if (income <= 2000000) {
+      reductionCents = Math.round(grossTaxCents * 0.5);
+    } else {
+      const cap200TaxCents = Math.round((2000000 * 0.35 - 65500) * 100);
+      reductionCents = Math.round(cap200TaxCents * 0.5);
+    }
+  }
+
+  const netTaxCents = Math.max(0, grossTaxCents - reductionCents);
+  return {
+    taxableIncome: Number(income.toFixed(2)),
+    grossTax: centsToYuan(grossTaxCents),
+    reductionAmount: centsToYuan(reductionCents),
+    netTax: centsToYuan(netTaxCents),
+    marginalRate,
+    quickDeduction
+  };
+}
+
+/**
+ * Calculate annual Comprehensive Income IIT (综合所得年度个人所得税).
+ * @param {number} taxableIncomeYuan
+ */
+function calcComprehensiveIIT(taxableIncomeYuan) {
+  const income = Math.max(0, Number(taxableIncomeYuan) || 0);
+  if (income <= 0) {
+    return {
+      taxableIncome: 0,
+      netTax: 0,
+      marginalRate: 0.03,
+      quickDeduction: 0
+    };
+  }
+
+  let marginalRate = 0.45;
+  let quickDeduction = 181920;
+  for (const [limit, rate, qd] of COMPREHENSIVE_IIT_BRACKETS) {
+    if (income <= limit) {
+      marginalRate = rate;
+      quickDeduction = qd;
+      break;
+    }
+  }
+
+  const netTaxCents = Math.max(0, Math.round((income * marginalRate - quickDeduction) * 100));
+  return {
+    taxableIncome: Number(income.toFixed(2)),
+    netTax: centsToYuan(netTaxCents),
+    marginalRate,
+    quickDeduction
+  };
+}
+
+/**
+ * Compute daily natural-person VAT under 2026 VAT Law (1,000 CNY daily tax-exclusive threshold).
+ * @param {Array} completedOrders
+ * @param {{ vatRate?: number, surtaxRate?: number, dailyThresholdYuan?: number, paidVatQuarters?: string[] }} [opts]
+ */
+function computeDailyNaturalPersonVat(completedOrders, opts = {}) {
+  const vatRate = opts.vatRate ?? 0.01;
+  const surtaxRate = opts.surtaxRate ?? SURTAX_RATES.county;
+  const thresholdCents = yuanToCents(opts.dailyThresholdYuan ?? 1000);
+  const paidQuarters = new Set(opts.paidVatQuarters || []);
+
+  const dayMap = new Map();
+  for (const ord of completedOrders) {
+    const dateKey = ord.confirmTime.isoDate;
+    let bucket = dayMap.get(dateKey);
+    if (!bucket) {
+      bucket = {
+        date: dateKey,
+        quarter: ord.confirmTime.quarter,
+        orderCount: 0,
+        grossCents: 0,
+        refundCents: 0,
+        netCents: 0
+      };
+      dayMap.set(dateKey, bucket);
+    }
+    bucket.orderCount += 1;
+    bucket.grossCents += ord.grossCents;
+    bucket.refundCents += ord.refundCents;
+    bucket.netCents += ord.netCents;
+  }
+
+  const sortedDays = Array.from(dayMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+
+  let activeDays = 0;
+  let exemptDays = 0;
+  let marginalExemptDays = 0; // 含税 >= 1000 元但价税分离后不含税 < 1000 元的临界免税日
+  let taxableDays = 0;
+
+  let totalNetCents = 0;
+  let exemptNetCents = 0;
+  let taxableNetCents = 0;
+  let taxableExTaxCents = 0;
+  let totalVatCents = 0;
+  let totalSurtaxCents = 0;
+  let paidQuarterVatAndSurtaxCents = 0;
+
+  const dailyBreakdown = sortedDays.map((d) => {
+    activeDays += 1;
+    totalNetCents += d.netCents;
+    const exTaxCents = Math.round(d.netCents / (1 + vatRate));
+    const isTaxable = exTaxCents >= thresholdCents;
+    const isMarginalExempt = !isTaxable && d.netCents >= thresholdCents;
+    const isQuarterAlreadyPaid = paidQuarters.has(d.quarter);
+
+    let vatCents = 0;
+    let surtaxCents = 0;
+    if (isTaxable) {
+      taxableDays += 1;
+      taxableNetCents += d.netCents;
+      taxableExTaxCents += exTaxCents;
+      vatCents = Math.round(exTaxCents * vatRate);
+      surtaxCents = Math.round(vatCents * surtaxRate);
+      totalVatCents += vatCents;
+      totalSurtaxCents += surtaxCents;
+      if (isQuarterAlreadyPaid) {
+        paidQuarterVatAndSurtaxCents += vatCents + surtaxCents;
+      }
+    } else {
+      exemptDays += 1;
+      exemptNetCents += d.netCents;
+      if (isMarginalExempt) marginalExemptDays += 1;
+    }
+
+    return {
+      date: d.date,
+      quarter: d.quarter,
+      orderCount: d.orderCount,
+      netSales: centsToYuan(d.netCents),
+      exTaxSales: centsToYuan(exTaxCents),
+      isTaxable,
+      isMarginalExempt,
+      isQuarterAlreadyPaid,
+      vat: centsToYuan(vatCents),
+      surtax: centsToYuan(surtaxCents),
+      totalTax: centsToYuan(vatCents + surtaxCents)
+    };
+  });
+
+  const totalCombinedCents = totalVatCents + totalSurtaxCents;
+  const unpaidCombinedCents = Math.max(0, totalCombinedCents - paidQuarterVatAndSurtaxCents);
+
+  return {
+    vatRate,
+    surtaxRate,
+    dailyThresholdYuan: centsToYuan(thresholdCents),
+    activeDays,
+    exemptDays,
+    marginalExemptDays,
+    taxableDays,
+    totalNetSales: centsToYuan(totalNetCents),
+    exemptNetSales: centsToYuan(exemptNetCents),
+    taxableNetSales: centsToYuan(taxableNetCents),
+    taxableExTaxSales: centsToYuan(taxableExTaxCents),
+    vatPayable: centsToYuan(totalVatCents),
+    surtaxPayable: centsToYuan(totalSurtaxCents),
+    totalVatAndSurtax: centsToYuan(totalCombinedCents),
+    alreadyPaidVatAndSurtax: centsToYuan(paidQuarterVatAndSurtaxCents),
+    remainingUnpaidVatAndSurtax: centsToYuan(unpaidCombinedCents),
+    dailyBreakdown
+  };
+}
+
+/**
+ * Compute quarterly small-scale taxpayer VAT (个体工商户季度 30 万免税额规则).
+ * @param {Array} completedOrders
+ * @param {{ vatRate?: number, surtaxRate?: number, quarterlyExemptionYuan?: number }} [opts]
+ */
+function computeQuarterlySoleProprietorVat(completedOrders, opts = {}) {
+  const vatRate = opts.vatRate ?? 0.01;
+  const surtaxRate = opts.surtaxRate ?? SURTAX_RATES.county;
+  const qLimitExTaxCents = yuanToCents(opts.quarterlyExemptionYuan ?? 300000);
+
+  const qMap = new Map();
+  for (const ord of completedOrders) {
+    const qKey = ord.confirmTime.quarter;
+    let bucket = qMap.get(qKey);
+    if (!bucket) {
+      bucket = { quarter: qKey, orderCount: 0, netCents: 0 };
+      qMap.set(qKey, bucket);
+    }
+    bucket.orderCount += 1;
+    bucket.netCents += ord.netCents;
+  }
+
+  const quarters = Array.from(qMap.values()).sort((a, b) => a.quarter.localeCompare(b.quarter));
+  let totalVatCents = 0;
+  let totalSurtaxCents = 0;
+
+  const quarterBreakdown = quarters.map((q) => {
+    const exTaxCents = Math.round(q.netCents / (1 + vatRate));
+    const isExempt = exTaxCents <= qLimitExTaxCents;
+    const vatCents = isExempt ? 0 : Math.round(exTaxCents * vatRate);
+    const surtaxCents = isExempt ? 0 : Math.round(vatCents * surtaxRate);
+    totalVatCents += vatCents;
+    totalSurtaxCents += surtaxCents;
+
+    return {
+      quarter: q.quarter,
+      orderCount: q.orderCount,
+      netSales: centsToYuan(q.netCents),
+      exTaxSales: centsToYuan(exTaxCents),
+      isExempt,
+      headroomExTax: centsToYuan(Math.max(0, qLimitExTaxCents - exTaxCents)),
+      vat: centsToYuan(vatCents),
+      surtax: centsToYuan(surtaxCents),
+      totalTax: centsToYuan(vatCents + surtaxCents)
+    };
+  });
+
+  return {
+    quarterlyExemptionYuan: centsToYuan(qLimitExTaxCents),
+    vatPayable: centsToYuan(totalVatCents),
+    surtaxPayable: centsToYuan(totalSurtaxCents),
+    totalVatAndSurtax: centsToYuan(totalVatCents + totalSurtaxCents),
+    quarterBreakdown
+  };
+}
+
+/**
+ * Module 3A: Operating Income Form A/B Anti-Double-Counting Reconciler
+ */
+function reconcileOperatingFiling(preCutoffOrders, opts = {}) {
+  const {
+    taxYear,
+    endMonth,
+    cutoffDate = null,
+    platformReportedQuarters = null, // e.g. [q1Yuan, q2Yuan, q3Yuan]
+    previousOtherIncomeResidual = 0, // 上期「其他收入」残留金额
+    costRate = 0.90,
+    explicitCostYuan = null,
+    alreadyPrepaidTaxYuan = 0
+  } = opts;
+
+  const targetOrders = preCutoffOrders.filter((o) => o.confirmTime.year === taxYear);
+  const effectiveEndMonth =
+    endMonth ||
+    (cutoffDate
+      ? Number(cutoffDate.split('-')[1])
+      : targetOrders.reduce((m, o) => Math.max(m, o.confirmTime.month), 12));
+
+  // Platform syncs completed full quarters (e.g. when filing for Oct/Q4 cutoff, Q1..Q3 i.e. months 1..9 are synced)
+  const syncedQuarterCount = Array.isArray(platformReportedQuarters)
+    ? platformReportedQuarters.length
+    : Math.floor((effectiveEndMonth - 1) / 3);
+  const syncedEndMonth = syncedQuarterCount * 3;
+
+  const localSyncedOrders = targetOrders.filter((o) => o.confirmTime.month <= syncedEndMonth);
+  const localTailOrders = targetOrders.filter(
+    (o) => o.confirmTime.month > syncedEndMonth && o.confirmTime.month <= effectiveEndMonth
+  );
+
+  const localSyncedNetCents = localSyncedOrders.reduce((s, o) => s + o.netCents, 0);
+  const localTailNetCents = localTailOrders.reduce((s, o) => s + o.netCents, 0);
+
+  const platformSyncedCents = Array.isArray(platformReportedQuarters)
+    ? platformReportedQuarters.reduce((s, v) => s + yuanToCents(v), 0)
+    : localSyncedNetCents;
+
+  const syncVarianceCents = platformSyncedCents - localSyncedNetCents;
+  const syncVarianceRatio =
+    localSyncedNetCents > 0 ? Math.abs(syncVarianceCents) / localSyncedNetCents : 0;
+
+  // Correct "Other Income" (其他收入) to enter on Form A
+  const correctOtherIncomeCents = localTailNetCents;
+  const correctTotalRevenueCents = platformSyncedCents + correctOtherIncomeCents;
+
+  const totalCostCents =
+    explicitCostYuan != null
+      ? yuanToCents(explicitCostYuan)
+      : Math.round(correctTotalRevenueCents * costRate);
+
+  const netProfitCents = Math.max(0, correctTotalRevenueCents - totalCostCents);
+  const residualCents = yuanToCents(previousOtherIncomeResidual);
+
+  // Simulate overpayment risk if the user forgets to clear previous "Other Income" residual
+  // Case 1: User leaves old residual untouched when synced quarters already cover it
+  const wrongOtherIncomeCents =
+    correctOtherIncomeCents === 0 ? residualCents : residualCents + correctOtherIncomeCents;
+  const overReportedRevenueCents = Math.max(0, wrongOtherIncomeCents - correctOtherIncomeCents);
+
+  const cumulativeDeductionYuan = effectiveEndMonth * 5000;
+  const deductUsedOnWageSide = Boolean(opts.deductionUsedOnComprehensiveSide);
+  const appliedOpDeduction = deductUsedOnWageSide ? 0 : cumulativeDeductionYuan;
+
+  const correctTaxWithDeduct = calcOperatingIIT(
+    Math.max(0, centsToYuan(netProfitCents) - cumulativeDeductionYuan),
+    { soleProprietorHalfReduction: false }
+  );
+  const correctTaxNoDeduct = calcOperatingIIT(centsToYuan(netProfitCents), {
+    soleProprietorHalfReduction: false
+  });
+  const activeCorrectTax = deductUsedOnWageSide ? correctTaxNoDeduct : correctTaxWithDeduct;
+
+  const inflatedTaxActive = calcOperatingIIT(
+    Math.max(0, centsToYuan(netProfitCents + overReportedRevenueCents) - appliedOpDeduction),
+    { soleProprietorHalfReduction: false }
+  );
+  const inflatedTaxNoDeduct = calcOperatingIIT(
+    centsToYuan(netProfitCents + overReportedRevenueCents),
+    { soleProprietorHalfReduction: false }
+  );
+  const potentialOverpaidTaxYuan = Number(
+    Math.max(
+      inflatedTaxActive.netTax - activeCorrectTax.netTax,
+      inflatedTaxNoDeduct.netTax - correctTaxNoDeduct.netTax
+    ).toFixed(2)
+  );
+
+  return {
+    taxPeriod: `${taxYear}-01 至 ${taxYear}-${String(effectiveEndMonth).padStart(2, '0')}`,
+    syncedQuarterCount,
+    syncedEndMonth,
+    localSyncedNet: centsToYuan(localSyncedNetCents),
+    platformSyncedIncome: centsToYuan(platformSyncedCents),
+    syncVarianceYuan: centsToYuan(syncVarianceCents),
+    syncVariancePercent: Number((syncVarianceRatio * 100).toFixed(4)),
+    withinSafeTolerance: syncVarianceRatio <= 0.002, // <= 0.2% normal cross-quarter refund/subsidy drift
+    tailOrderCount: localTailOrders.length,
+    correctOtherIncomeToFill: centsToYuan(correctOtherIncomeCents),
+    verifiedTotalRevenue: centsToYuan(correctTotalRevenueCents),
+    cumulativeCost: centsToYuan(totalCostCents),
+    operatingProfit: centsToYuan(netProfitCents),
+    previousResidualInput: centsToYuan(residualCents),
+    hasResidualDoubleCountRisk: residualCents > 0,
+    overReportedIfNotCleared: centsToYuan(overReportedRevenueCents),
+    potentialOverpaidTaxIfNotCleared: potentialOverpaidTaxYuan,
+    estimatedTaxWithDeduction: Number(
+      Math.max(0, correctTaxWithDeduct.netTax - Number(alreadyPrepaidTaxYuan || 0)).toFixed(2)
+    ),
+    estimatedTaxWithoutDeduction: Number(
+      Math.max(0, correctTaxNoDeduct.netTax - Number(alreadyPrepaidTaxYuan || 0)).toFixed(2)
+    ),
+    formBCleanupReminder:
+      correctOtherIncomeCents > 0
+        ? `次年 1~3 月办理《其他经营所得 B表》年度汇算时，待平台同步 Q4 数据后，务必将手工「其他收入」栏（¥${centsToYuan(correctOtherIncomeCents).toFixed(2)}）清零，防止尾段收入重复计税。`
+        : '本期未含跨季手工收尾收入；填报时确保「其他收入」栏严格为 0.00 即可。'
+  };
+}
+
+/**
+ * Module 3B: Global 60,000 CNY Basic Deduction Optimizer (Wage Comprehensive Income vs. Shop Operating Income)
+ */
+function optimizeBasicDeduction(params = {}) {
+  const wageGross = Math.max(0, Number(params.annualWageGross) || 0);
+  const socialInsurance = Math.max(0, Number(params.annualSocialInsurance) || 0);
+  const specialAdditional = Math.max(0, Number(params.annualSpecialAdditional) || 0);
+  const operatingProfit = Math.max(0, Number(params.operatingProfit) || 0);
+  const soleProprietorHalfReduction = Boolean(params.soleProprietorHalfReduction);
+
+  // Plan A: Claim 60,000 CNY basic deduction on Comprehensive Income (Salary side)
+  // (Standard when salaried; special additional deductions also apply on comprehensive income)
+  const compTaxableA = Math.max(0, wageGross - 60000 - socialInsurance - specialAdditional);
+  const opTaxableA = Math.max(0, operatingProfit);
+  const compTaxA = calcComprehensiveIIT(compTaxableA);
+  const opTaxA = calcOperatingIIT(opTaxableA, { soleProprietorHalfReduction });
+  const totalTaxA = Number((compTaxA.netTax + opTaxA.netTax).toFixed(2));
+
+  // Plan B: Claim 60,000 CNY basic deduction on Operating Income (Shop side)
+  // Note: If wageGross === 0, investor's eligible specialAdditional can also be deducted from Operating Income at annual settlement
+  const compTaxableB = Math.max(0, wageGross - socialInsurance - (wageGross > 0 ? specialAdditional : 0));
+  const opExtraSpecialB = wageGross === 0 ? specialAdditional : 0;
+  const opTaxableB = Math.max(0, operatingProfit - 60000 - opExtraSpecialB);
+  const compTaxB = calcComprehensiveIIT(compTaxableB);
+  const opTaxB = calcOperatingIIT(opTaxableB, { soleProprietorHalfReduction });
+  const totalTaxB = Number((compTaxB.netTax + opTaxB.netTax).toFixed(2));
+
+  const recommendedPlan = totalTaxA < totalTaxB ? 'COMPREHENSIVE_SIDE' : 'OPERATING_SIDE';
+  const taxSaved = Number(Math.abs(totalTaxA - totalTaxB).toFixed(2));
+
+  let explanation = '';
+  if (wageGross === 0) {
+    explanation = '无外部工资综合所得，必须选择「在经营所得扣除」60,000 元基本减除费用，避免白白放弃免征额。';
+  } else if (totalTaxA === totalTaxB) {
+    explanation = '两种分配方案年度总个税完全相同；实务中优先保留在「综合所得（工资侧）」扣除，无需额外调整预扣。';
+  } else if (recommendedPlan === 'COMPREHENSIVE_SIDE') {
+    explanation = `外部工资边际税率较高（${Math.round(compTaxB.marginalRate * 100)}%），将 60,000 元基本减除额留在「综合所得（工资侧）」可比放经营所得侧少缴 ¥${taxSaved.toFixed(2)}。`;
+  } else {
+    explanation = `经营所得边际有效税率高于工资侧，将 60,000 元基本减除额放入「经营所得（网店侧）」可比放工资侧全年合法少缴 ¥${taxSaved.toFixed(2)}。`;
+  }
+
+  return {
+    inputs: {
+      annualWageGross: wageGross,
+      annualSocialInsurance: socialInsurance,
+      annualSpecialAdditional: specialAdditional,
+      operatingProfit,
+      soleProprietorHalfReduction
+    },
+    planComprehensiveSide: {
+      label: '6万减除额放「综合所得（工资侧）」',
+      comprehensiveTaxable: compTaxA.taxableIncome,
+      comprehensiveMarginalRate: compTaxA.marginalRate,
+      comprehensiveTax: compTaxA.netTax,
+      operatingTaxable: opTaxA.taxableIncome,
+      operatingMarginalRate: opTaxA.marginalRate,
+      operatingTax: opTaxA.netTax,
+      totalCombinedTax: totalTaxA
+    },
+    planOperatingSide: {
+      label: '6万减除额放「经营所得（网店侧）」',
+      comprehensiveTaxable: compTaxB.taxableIncome,
+      comprehensiveMarginalRate: compTaxB.marginalRate,
+      comprehensiveTax: compTaxB.netTax,
+      operatingTaxable: opTaxB.taxableIncome,
+      operatingMarginalRate: opTaxB.marginalRate,
+      operatingTax: opTaxB.netTax,
+      totalCombinedTax: totalTaxB
+    },
+    recommendedPlan,
+    taxSaved,
+    explanation
+  };
+}
+
+/**
+ * Module 4: Multi-Shop Purchase & Freight Invoice Compliance Auditor
+ */
+function auditInvoiceCompliance(completedOrders, params = {}) {
+  const purchaseInvoiceYuan = Math.max(0, Number(params.purchaseInvoiceYuan) || 0);
+  const freightInvoiceYuan = Math.max(0, Number(params.freightInvoiceYuan) || 0);
+  const platformFeeRate = params.platformFeeRate ?? 0.006;
+  const minFreightPerOrder = params.minFreightPerOrder ?? 3.5;
+  const maxFreightPerOrder = params.maxFreightPerOrder ?? 15.0;
+
+  const orderCount = completedOrders.length;
+  const shippedOrders = completedOrders.filter((o) => Boolean(o.waybillNo || o.expressName)).length;
+  const netSalesCents = completedOrders.reduce((s, o) => s + o.netCents, 0);
+  const netSalesYuan = centsToYuan(netSalesCents);
+
+  const explicitPlatFeeCents = completedOrders.reduce(
+    (s, o) => s + (o.platformFeeCents != null ? o.platformFeeCents : Math.round(o.netCents * platformFeeRate)),
+    0
+  );
+  const platformFeeYuan =
+    params.platformFeeInvoiceYuan != null
+      ? Number(params.platformFeeInvoiceYuan)
+      : centsToYuan(explicitPlatFeeCents);
+
+  const totalDocumentedCostYuan = Number(
+    (purchaseInvoiceYuan + freightInvoiceYuan + platformFeeYuan).toFixed(2)
+  );
+  const documentedProfitYuan = Number((netSalesYuan - totalDocumentedCostYuan).toFixed(2));
+  const documentedMarginRate = netSalesYuan > 0 ? documentedProfitYuan / netSalesYuan : 0;
+  const freightPerOrder = orderCount > 0 ? Number((freightInvoiceYuan / orderCount).toFixed(2)) : 0;
+
+  const alerts = [];
+  let freightStatus = 'PASS';
+
+  if (orderCount > 0 && freightInvoiceYuan > 0) {
+    if (freightPerOrder > maxFreightPerOrder) {
+      freightStatus = 'HIGH_RISK_CROSS_BILLING';
+      alerts.push({
+        level: 'HIGH',
+        code: 'FREIGHT_PER_ORDER_TOO_HIGH',
+        message: `单均运费 ¥${freightPerOrder.toFixed(2)}/单 超出合理上限（¥${maxFreightPerOrder.toFixed(2)}/单）。请排查是否误将其他店铺/定期定额大店的快递发票串开到本主体抬头下。`
+      });
+    } else if (freightPerOrder < minFreightPerOrder && shippedOrders > orderCount * 0.5) {
+      freightStatus = 'UNDER_DOCUMENTED';
+      alerts.push({
+        level: 'INFO',
+        code: 'FREIGHT_INVOICE_LOW',
+        message: `单均运费仅 ¥${freightPerOrder.toFixed(2)}/单（共 ${shippedOrders} 笔含物流记录）。建议在顺丰/京东/通达系小程序按月补开电子普票作为合法成本凭证。`
+      });
+    }
+  } else if (shippedOrders > 0 && freightInvoiceYuan === 0) {
+    freightStatus = 'MISSING_INVOICE';
+    alerts.push({
+      level: 'WARN',
+      code: 'FREIGHT_INVOICE_ZERO',
+      message: `检测到 ${shippedOrders} 笔实物物流发运订单，但当前录入运费发票为 ¥0.00，建议及时归集月度物流电子普票。`
+    });
+  }
+
+  let marginStatus = 'PASS';
+  if (netSalesYuan > 0 && documentedProfitYuan < 0) {
+    marginStatus = 'INVERTED_LOSS';
+    alerts.push({
+      level: 'HIGH',
+      code: 'REVENUE_COST_INVERSION',
+      message: `进销成本合计（¥${totalDocumentedCostYuan.toFixed(2)}）大于净销售额（¥${netSalesYuan.toFixed(2)}），毛利率为 ${(documentedMarginRate * 100).toFixed(2)}%。若无真实期末压货库存或清仓证明，易触发进销倒挂风控预警。`
+    });
+  } else if (netSalesYuan > 0 && documentedMarginRate > 0.35 && purchaseInvoiceYuan === 0) {
+    marginStatus = 'MISSING_PURCHASE_INVOICE';
+    alerts.push({
+      level: 'WARN',
+      code: 'PURCHASE_INVOICE_ZERO',
+      message: '当前录入采购进货发票为 ¥0.00，查账征收下若缺乏上游进货普票/结算凭证，账面虚高利润将面临高额个税负担。'
+    });
+  }
+
+  // Per-shop breakdown to help multi-shop sellers keep entities cleanly separated
+  const shopMap = new Map();
+  for (const o of completedOrders) {
+    let s = shopMap.get(o.shopName);
+    if (!s) {
+      s = { shopName: o.shopName, orderCount: 0, shippedCount: 0, netCents: 0 };
+      shopMap.set(o.shopName, s);
+    }
+    s.orderCount += 1;
+    if (o.waybillNo || o.expressName) s.shippedCount += 1;
+    s.netCents += o.netCents;
+  }
+
+  const shopBreakdown = Array.from(shopMap.values())
+    .sort((a, b) => b.netCents - a.netCents)
+    .map((s) => ({
+      shopName: s.shopName,
+      orderCount: s.orderCount,
+      shippedCount: s.shippedCount,
+      netSales: centsToYuan(s.netCents),
+      revenueSharePercent:
+        netSalesCents > 0 ? Number(((s.netCents / netSalesCents) * 100).toFixed(2)) : 0
+    }));
+
+  if (shopBreakdown.length > 1) {
+    alerts.push({
+      level: 'INFO',
+      code: 'MULTI_SHOP_DETECTED',
+      message: `当前表格包含 ${shopBreakdown.length} 个店铺账号（${shopBreakdown.map((s) => s.shopName).join('、')}）。请确认各店是否归属同一纳税主体；不同营业执照主体严禁混用同一张进货票或快递票。`
+    });
+  }
+
+  return {
+    orderCount,
+    shippedOrders,
+    netSalesYuan,
+    purchaseInvoiceYuan,
+    freightInvoiceYuan,
+    platformFeeYuan,
+    totalDocumentedCostYuan,
+    documentedProfitYuan,
+    documentedMarginPercent: Number((documentedMarginRate * 100).toFixed(2)),
+    freightPerOrder,
+    normalFreightRange: [minFreightPerOrder, maxFreightPerOrder],
+    freightStatus,
+    marginStatus,
+    alerts,
+    shopBreakdown
+  };
+}
+
+/**
+ * Full End-to-End Pipeline: Run all 4 deterministic modules on parsed orders.
+ */
+function analyzeEcommerceTax(parsedCsv, config = {}) {
+  const {
+    shopFilter = null, // string[] or null
+    taxYear = null,
+    cutoffDate = null, // 'YYYY-MM-DD' (last day as unregistered natural person)
+    vatRate = 0.01,
+    surtaxRegion = 'county', // 'urban' (6%) | 'county' (5%) | 'rural' (3%)
+    paidVatQuarters = [],
+    platformReportedQuarters = null,
+    previousOtherIncomeResidual = 0,
+    costRate = 0.90,
+    explicitCostYuan = null,
+    alreadyPrepaidTaxYuan = 0,
+    annualWageGross = 0,
+    annualSocialInsurance = 0,
+    annualSpecialAdditional = 0,
+    purchaseInvoiceYuan = 0,
+    freightInvoiceYuan = 0,
+    minFreightPerOrder = 3.5,
+    maxFreightPerOrder = 15.0
+  } = config;
+
+  const surtaxRate = SURTAX_RATES[surtaxRegion] ?? SURTAX_RATES.county;
+
+  let completed = parsedCsv.orders.filter((o) => o.isCompleted);
+  if (Array.isArray(shopFilter) && shopFilter.length > 0) {
+    const allowed = new Set(shopFilter.map((s) => s.trim()));
+    completed = completed.filter((o) => allowed.has(o.shopName));
+  }
+
+  // Determine primary tax year
+  let resolvedYear = taxYear;
+  if (!resolvedYear) {
+    const yearCounts = new Map();
+    for (const o of completed) {
+      const y = o.confirmTime.year;
+      yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+    }
+    resolvedYear =
+      Array.from(yearCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] ||
+      new Date().getFullYear();
+  }
+
+  const yearCompleted = completed.filter((o) => o.confirmTime.year === resolvedYear);
+
+  // Dual-caliber quarterly comparison (confirm_time vs order_time)
+  const allValidForOrderTime = parsedCsv.orders.filter((o) => {
+    if (Array.isArray(shopFilter) && shopFilter.length > 0 && !shopFilter.includes(o.shopName)) {
+      return false;
+    }
+    return o.isCompleted && o.orderTime && o.orderTime.year === resolvedYear;
+  });
+
+  const quarterlyDualCaliber = [1, 2, 3, 4].map((qNum) => {
+    const qKey = `${resolvedYear}-Q${qNum}`;
+    const confOrders = yearCompleted.filter((o) => o.confirmTime.quarter === qKey);
+    const ordOrders = allValidForOrderTime.filter((o) => o.orderTime.quarter === qKey);
+    const confNetCents = confOrders.reduce((s, o) => s + o.netCents, 0);
+    const ordNetCents = ordOrders.reduce((s, o) => s + o.netCents, 0);
+    return {
+      quarter: qKey,
+      confirmOrderCount: confOrders.length,
+      confirmNetSales: centsToYuan(confNetCents),
+      orderTimeCount: ordOrders.length,
+      orderTimeNetSales: centsToYuan(ordNetCents),
+      caliberDiffYuan: centsToYuan(confNetCents - ordNetCents)
+    };
+  });
+
+  // Split by cutoffDate (inclusive for Natural Person stage, strictly after for Sole Proprietor stage)
+  const preCutoffOrders = cutoffDate
+    ? yearCompleted.filter((o) => o.confirmTime.isoDate <= cutoffDate)
+    : yearCompleted;
+  const postCutoffOrders = cutoffDate
+    ? yearCompleted.filter((o) => o.confirmTime.isoDate > cutoffDate)
+    : [];
+
+  // Module 2: VAT comparisons
+  const preCutoffDailyVat = computeDailyNaturalPersonVat(preCutoffOrders, {
+    vatRate,
+    surtaxRate,
+    paidVatQuarters
+  });
+  const postCutoffQuarterlyVat = computeQuarterlySoleProprietorVat(postCutoffOrders, {
+    vatRate,
+    surtaxRate
+  });
+
+  // Counterfactual 1: What if post-cutoff orders were ALSO taxed as an unlicensed natural person?
+  const postCutoffIfUnlicensedVat = computeDailyNaturalPersonVat(postCutoffOrders, {
+    vatRate,
+    surtaxRate
+  });
+  // Counterfactual 2: What if ALL year orders were under a licensed Sole Proprietorship from Jan 1?
+  const fullYearIfUnlicensedVat = computeDailyNaturalPersonVat(yearCompleted, {
+    vatRate,
+    surtaxRate
+  });
+  const fullYearIfLicensedVat = computeQuarterlySoleProprietorVat(yearCompleted, {
+    vatRate,
+    surtaxRate
+  });
+
+  const vatSavedSinceCutoff = Number(
+    Math.max(0, postCutoffIfUnlicensedVat.totalVatAndSurtax - postCutoffQuarterlyVat.totalVatAndSurtax).toFixed(2)
+  );
+  const vatWouldSaveIfLicensedFullYear = Number(
+    Math.max(0, fullYearIfUnlicensedVat.totalVatAndSurtax - fullYearIfLicensedVat.totalVatAndSurtax).toFixed(2)
+  );
+
+  // Also compare IIT half-reduction benefit (Natural Person no 50% cut vs Sole Proprietor 50% cut)
+  const fullYearNetCents = yearCompleted.reduce((s, o) => s + o.netCents, 0);
+  const fullYearEstProfitYuan = centsToYuan(Math.round(fullYearNetCents * (1 - costRate)));
+
+  // Module 3A: Operating Form A/B anti-double-counting
+  const operatingReconciliation = reconcileOperatingFiling(preCutoffOrders, {
+    taxYear: resolvedYear,
+    cutoffDate,
+    platformReportedQuarters,
+    previousOtherIncomeResidual,
+    costRate,
+    explicitCostYuan,
+    alreadyPrepaidTaxYuan,
+    deductionUsedOnComprehensiveSide: annualWageGross >= 60000
+  });
+
+  // Module 3B: 60,000 CNY basic deduction optimizer
+  const profitForOptimizer =
+    operatingReconciliation.operatingProfit > 0
+      ? operatingReconciliation.operatingProfit
+      : fullYearEstProfitYuan;
+
+  const deductionOptimizerNaturalPerson = optimizeBasicDeduction({
+    annualWageGross,
+    annualSocialInsurance,
+    annualSpecialAdditional,
+    operatingProfit: profitForOptimizer,
+    soleProprietorHalfReduction: false
+  });
+
+  const deductionOptimizerSoleProprietor = optimizeBasicDeduction({
+    annualWageGross,
+    annualSocialInsurance,
+    annualSpecialAdditional,
+    operatingProfit: profitForOptimizer,
+    soleProprietorHalfReduction: true
+  });
+
+  // Module 4: Invoice compliance audit
+  const invoiceAudit = auditInvoiceCompliance(yearCompleted, {
+    purchaseInvoiceYuan:
+      purchaseInvoiceYuan > 0
+        ? purchaseInvoiceYuan
+        : Number((centsToYuan(fullYearNetCents) * costRate * 0.92).toFixed(2)),
+    freightInvoiceYuan:
+      freightInvoiceYuan > 0 ? freightInvoiceYuan : Number((yearCompleted.length * 6.2).toFixed(2)),
+    minFreightPerOrder,
+    maxFreightPerOrder
+  });
+  invoiceAudit.usedEstimatedInvoices = purchaseInvoiceYuan === 0 && freightInvoiceYuan === 0;
+
+  return {
+    meta: {
+      taxYear: resolvedYear,
+      cutoffDate: cutoffDate || null,
+      vatRate,
+      surtaxRegion,
+      surtaxRate,
+      naturalPersonVatDeadline: `${resolvedYear + 1}-06-30`,
+      totalParsedRows: parsedCsv.totalRowsParsed,
+      yearCompletedOrders: yearCompleted.length,
+      excludedRows: parsedCsv.excludedCount
+    },
+    splitSummary: {
+      preCutoff: {
+        stageLabel: '亮照前 · 未登记自然人阶段',
+        dateRange: cutoffDate ? `${resolvedYear}-01-01 ~ ${cutoffDate}` : `${resolvedYear} 全年`,
+        orderCount: preCutoffOrders.length,
+        grossSales: centsToYuan(preCutoffOrders.reduce((s, o) => s + o.grossCents, 0)),
+        refundAmount: centsToYuan(preCutoffOrders.reduce((s, o) => s + o.refundCents, 0)),
+        netSales: centsToYuan(preCutoffOrders.reduce((s, o) => s + o.netCents, 0))
+      },
+      postCutoff: {
+        stageLabel: '亮照后 · 新个体工商户阶段',
+        dateRange: cutoffDate ? `${cutoffDate} 次日起 ~ ${resolvedYear}-12-31` : '未设置换照分界日',
+        orderCount: postCutoffOrders.length,
+        grossSales: centsToYuan(postCutoffOrders.reduce((s, o) => s + o.grossCents, 0)),
+        refundAmount: centsToYuan(postCutoffOrders.reduce((s, o) => s + o.refundCents, 0)),
+        netSales: centsToYuan(postCutoffOrders.reduce((s, o) => s + o.netCents, 0))
+      }
+    },
+    quarterlyDualCaliber,
+    vatComparison: {
+      preCutoffNaturalPerson: preCutoffDailyVat,
+      postCutoffSoleProprietor: postCutoffQuarterlyVat,
+      postCutoffIfUnlicensed: {
+        taxableDays: postCutoffIfUnlicensedVat.taxableDays,
+        totalVatAndSurtax: postCutoffIfUnlicensedVat.totalVatAndSurtax
+      },
+      fullYearCounterfactual: {
+        ifUnlicensedAllYearVat: fullYearIfUnlicensedVat.totalVatAndSurtax,
+        ifLicensedAllYearVat: fullYearIfLicensedVat.totalVatAndSurtax,
+        vatSavedSinceCutoff,
+        vatWouldSaveIfLicensedFullYear
+      }
+    },
+    operatingReconciliation,
+    deductionOptimization: {
+      asNaturalPerson: deductionOptimizerNaturalPerson,
+      asSoleProprietor: deductionOptimizerSoleProprietor,
+      iitHalfReductionSavings: Number(
+        Math.max(
+          0,
+          Math.min(
+            deductionOptimizerNaturalPerson.planComprehensiveSide.totalCombinedTax,
+            deductionOptimizerNaturalPerson.planOperatingSide.totalCombinedTax
+          ) -
+            Math.min(
+              deductionOptimizerSoleProprietor.planComprehensiveSide.totalCombinedTax,
+              deductionOptimizerSoleProprietor.planOperatingSide.totalCombinedTax
+            )
+        ).toFixed(2)
+      )
+    },
+    invoiceAudit,
+    _completedOrders: yearCompleted
+  };
+}
+
+/**
+ * Working Paper Exporter (UTF-8-BOM CSV & Structured Markdown Summary)
+ * Generates clean local audit-ready working papers for tax filing archives.
+ */
+
+
+function escapeCsvCell(val) {
+  if (val == null) return '';
+  const s = String(val);
+  if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r')) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function toCsvText(rows, withBom = true) {
+  const body = rows.map((r) => r.map(escapeCsvCell).join(',')).join('\r\n') + '\r\n';
+  return (withBom ? '\uFEFF' : '') + body;
+}
+
+/**
+ * Generate CSV working paper 1: Summary & Filing Parameter Sheet
+ */
+function buildSummaryCsv(report) {
+  const { meta, splitSummary, vatComparison, operatingReconciliation, deductionOptimization, invoiceAudit } = report;
+  const rows = [
+    ['模块分类', '指标项目', '精算数值', '口径与法规说明'],
+    ['基础信息', '纳税年度', String(meta.taxYear), '按确认收货时间(confirm_time)归属年度'],
+    ['基础信息', '个体户换照分界日', meta.cutoffDate || '未设置(全期同一身份)', '分界日23:59:59前归自然人，次日00:00:00起归新个体户'],
+    ['一、身份切分', '亮照前·自然人确认收货笔数', String(splitSummary.preCutoff.orderCount), splitSummary.preCutoff.dateRange],
+    ['一、身份切分', '亮照前·自然人净销售额(元)', splitSummary.preCutoff.netSales.toFixed(2), '扣除售后退款后的含税确认收货净额'],
+    ['一、身份切分', '亮照后·新个体户确认收货笔数', String(splitSummary.postCutoff.orderCount), splitSummary.postCutoff.dateRange],
+    ['一、身份切分', '亮照后·新个体户净销售额(元)', splitSummary.postCutoff.netSales.toFixed(2), '转入新营业执照主体按季申报'],
+    ['二、2026增值税', '自然人有成交总天数', String(vatComparison.preCutoffNaturalPerson.activeDays), '按日汇总不含税销售额判定1000元起征点'],
+    ['二、2026增值税', '自然人单日<1000元免税天数', String(vatComparison.preCutoffNaturalPerson.exemptDays), `免税日销售额合计 ¥${vatComparison.preCutoffNaturalPerson.exemptNetSales.toFixed(2)}`],
+    ['二、2026增值税', '其中:含税过千但价税分离后免税天数', String(vatComparison.preCutoffNaturalPerson.marginalExemptDays), '1%征收率下含税1000.00~1009.99元折算不含税<1000元免征'],
+    ['二、2026增值税', '自然人达标应税天数', String(vatComparison.preCutoffNaturalPerson.taxableDays), `应税日不含税销售额 ¥${vatComparison.preCutoffNaturalPerson.taxableExTaxSales.toFixed(2)}`],
+    ['二、2026增值税', '自然人待清缴增值税及附加(元)', vatComparison.preCutoffNaturalPerson.remainingUnpaidVatAndSurtax.toFixed(2), `法定申报期限至 ${meta.naturalPersonVatDeadline} 前(期内0滞纳金)`],
+    ['二、2026增值税', '亮照后新个体户应纳增值税(元)', vatComparison.postCutoffSoleProprietor.totalVatAndSurtax.toFixed(2), '小规模季度不含税<=30万元免征增值税及附加'],
+    ['二、2026增值税', '办照后已省增值税及附加(元)', vatComparison.fullYearCounterfactual.vatSavedSinceCutoff.toFixed(2), '对比亮照后订单若仍按自然人按日计税'],
+    ['二、2026增值税', '若年初即办照全年可省增值税(元)', vatComparison.fullYearCounterfactual.vatWouldSaveIfLicensedFullYear.toFixed(2), '全年自然人按日计税 vs 全年个体户按季30万免税差额'],
+    ['三、个税A/B表', 'A表所属期', operatingReconciliation.taxPeriod, '本年01月起滚雪球累计预缴'],
+    ['三、个税A/B表', '平台销售货物收入(元)', operatingReconciliation.platformSyncedIncome.toFixed(2), `前${operatingReconciliation.syncedQuarterCount}个完整季度同步值`],
+    ['三、个税A/B表', '其他收入_手工栏唯一应填值(元)', operatingReconciliation.correctOtherIncomeToFill.toFixed(2), '填报前必先清空上期残留旧值防重复计税'],
+    ['三、个税A/B表', '核验收入总额(元)', operatingReconciliation.verifiedTotalRevenue.toFixed(2), '平台销售货物收入 + 其他收入'],
+    ['三、个税A/B表', '累计成本费用(元)', operatingReconciliation.cumulativeCost.toFixed(2), '采购货本 + 快递物流包材 + 平台基础服务费'],
+    ['三、个税A/B表', '6万基本减除额最优归属', deductionOptimization.asNaturalPerson.recommendedPlan === 'COMPREHENSIVE_SIDE' ? '放综合所得(工资侧)' : '放经营所得(网店侧)', deductionOptimization.asNaturalPerson.explanation],
+    ['四、发票风控', '单均运费指标(元/单)', invoiceAudit.freightPerOrder.toFixed(2), `正常参考区间 ¥${invoiceAudit.normalFreightRange[0]}~¥${invoiceAudit.normalFreightRange[1]}/单 (${invoiceAudit.freightStatus})`],
+    ['四、发票风控', '票面进销毛利率(%)', invoiceAudit.documentedMarginPercent.toFixed(2) + '%', `状态: ${invoiceAudit.marginStatus}`]
+  ];
+  return toCsvText(rows, true);
+}
+
+/**
+ * Generate CSV working paper 2: Daily 1,000 CNY VAT Threshold Ledger
+ */
+function buildDailyVatCsv(report) {
+  const rows = [
+    ['日期', '所属季度', '确认收货单数', '含税净销售额(元)', '折算不含税销售额(元)', '是否达1000元起征点', '是否临界免税日', '应纳增值税(元)', '减半附加税费(元)', '当日税费合计(元)']
+  ];
+  for (const d of report.vatComparison.preCutoffNaturalPerson.dailyBreakdown) {
+    rows.push([
+      d.date,
+      d.quarter,
+      String(d.orderCount),
+      d.netSales.toFixed(2),
+      d.exTaxSales.toFixed(2),
+      d.isTaxable ? '应税(>=1000)' : '免征(<1000)',
+      d.isMarginalExempt ? '是(价税分离省税)' : '否',
+      d.vat.toFixed(2),
+      d.surtax.toFixed(2),
+      d.totalTax.toFixed(2)
+    ]);
+  }
+  return toCsvText(rows, true);
+}
+
+/**
+ * Generate CSV working paper 3: Order-by-Order Audit Trail
+ */
+function buildOrderDetailCsv(report) {
+  const cutoff = report.meta.cutoffDate;
+  const rows = [
+    ['序号', '归属主体阶段', '确认收货时间', '下单时间', '订单编号', '店铺账号', '商品名称', '实付金额(元)', '退款金额(元)', '净成交额(元)', '快递公司', '物流运单号']
+  ];
+  const list = report._completedOrders || [];
+  list.forEach((o, idx) => {
+    const stage = cutoff && o.confirmTime.isoDate > cutoff ? '新个体工商户阶段' : '自然人阶段';
+    rows.push([
+      String(idx + 1),
+      stage,
+      o.confirmTime.isoDateTime,
+      o.orderTime ? o.orderTime.isoDateTime : '',
+      `\t${o.orderNo}`,
+      o.shopName,
+      o.itemTitle,
+      centsToYuan(o.grossCents).toFixed(2),
+      centsToYuan(o.refundCents).toFixed(2),
+      centsToYuan(o.netCents).toFixed(2),
+      o.expressName || '',
+      o.waybillNo ? `\t${o.waybillNo}` : ''
+    ]);
+  });
+  return toCsvText(rows, true);
+}
+
+/**
+ * Format clean console / Markdown summary report
+ */
+function formatMarkdownReport(report) {
+  const { meta, splitSummary, quarterlyDualCaliber, vatComparison, operatingReconciliation, deductionOptimization, invoiceAudit } = report;
+  const lines = [];
+
+  lines.push(`# ${meta.taxYear} 中国个人网店 / 个体户新规税务精算报告`);
+  lines.push('');
+  lines.push(`- **核算口径**：确认收货结算时间（对齐《国家税务总局公告2025年第15号》平台报送口径）`);
+  lines.push(`- **有效完结订单**：${meta.yearCompletedOrders} 笔（自动剔除未收货/关闭/全额退款 ${meta.excludedRows} 笔）`);
+  lines.push(`- **换照分界日**：${meta.cutoffDate ? `\`${meta.cutoffDate} 23:59:59\`（次日起转入新个体工商户）` : '未指定（按全期自然人测算并对比办照收益）'}`);
+  lines.push('');
+
+  lines.push('## 一、 个人身份段 vs 新个体户段分界总表');
+  lines.push('');
+  lines.push('| 阶段 | 覆盖区间 | 确认收货单数 | 含税实付总额 | 售后退款 | 确认收货净销售额 |');
+  lines.push('| :--- | :--- | ---: | ---: | ---: | ---: |');
+  for (const seg of [splitSummary.preCutoff, splitSummary.postCutoff]) {
+    lines.push(
+      `| ${seg.stageLabel} | ${seg.dateRange} | ${seg.orderCount} | ¥${seg.grossSales.toFixed(2)} | ¥${seg.refundAmount.toFixed(2)} | **¥${seg.netSales.toFixed(2)}** |`
+    );
+  }
+  lines.push('');
+
+  lines.push('## 二、 季度双口径核对（确认收货口径 vs 下单付款口径）');
+  lines.push('');
+  lines.push('| 季度 | 确认收货笔数 | 确认收货净额(税局预填口径) | 下单时间净额 | 口径跨期差额 |');
+  lines.push('| :--- | ---: | ---: | ---: | ---: |');
+  for (const q of quarterlyDualCaliber) {
+    lines.push(
+      `| ${q.quarter} | ${q.confirmOrderCount} | ¥${q.confirmNetSales.toFixed(2)} | ¥${q.orderTimeNetSales.toFixed(2)} | ¥${q.caliberDiffYuan.toFixed(2)} |`
+    );
+  }
+  lines.push('');
+
+  const pv = vatComparison.preCutoffNaturalPerson;
+  const cf = vatComparison.fullYearCounterfactual;
+  lines.push('## 三、 2026 新《增值税法》按日 1,000 元剔除与办照省税对比');
+  lines.push('');
+  lines.push(`- **亮照前自然人阶段（按次/日 1,000 元不含税起征点）**：`);
+  lines.push(`  - 有成交总天数：**${pv.activeDays} 天** = 免税日 **${pv.exemptDays} 天**（剔除免税销售额 ¥${pv.exemptNetSales.toFixed(2)}，含价税分离临界省税 **${pv.marginalExemptDays} 天**） + 达标应税日 **${pv.taxableDays} 天**`);
+  lines.push(`  - 达标日应纳增值税（1%）：¥${pv.vatPayable.toFixed(2)} ｜ 减半附加税费（${Math.round(meta.surtaxRate * 100)}%）：¥${pv.surtaxPayable.toFixed(2)}`);
+  lines.push(`  - 扣除已完税季度后待清缴合计：**¥${pv.remainingUnpaidVatAndSurtax.toFixed(2)}**（《增值税法实施条例》第44条法定申报期至 **${meta.naturalPersonVatDeadline}** 前，期内 0 滞纳金）`);
+  lines.push(`- **亮照后新个体户阶段（小规模按季 30 万元免税额）**：`);
+  lines.push(`  - 本期应纳增值税及附加：**¥${vatComparison.postCutoffSoleProprietor.totalVatAndSurtax.toFixed(2)}**（换照后已直接省下增值税 **¥${cf.vatSavedSinceCutoff.toFixed(2)}**）`);
+  lines.push(`- **办照前后全年度对比结论**：若年初即持有个体户执照，全年增值税为 **¥${cf.ifLicensedAllYearVat.toFixed(2)}**，相比全年无照按日计税（¥${cf.ifUnlicensedAllYearVat.toFixed(2)}）可合法省税 **¥${cf.vatWouldSaveIfLicensedFullYear.toFixed(2)}**。`);
+  lines.push('');
+
+  const op = operatingReconciliation;
+  const optNP = deductionOptimization.asNaturalPerson;
+  lines.push('## 四、 个税《其他经营所得 A/B 表》防重计与 6 万免征额最优分配');
+  lines.push('');
+  lines.push(`- **A 表填报精确值（所属期 ${op.taxPeriod}）**：`);
+  lines.push(`  - 平台销售货物收入（前 ${op.syncedQuarterCount} 季同步）：**¥${op.platformSyncedIncome.toFixed(2)}**（与本地确认收货尾差 ${op.syncVariancePercent}%）`);
+  lines.push(`  - **其他收入（手工栏唯一正确值）**：**¥${op.correctOtherIncomeToFill.toFixed(2)}**（未同步收尾段 ${op.tailOrderCount} 笔）`);
+  lines.push(`  - 核验收入总额：**¥${op.verifiedTotalRevenue.toFixed(2)}** ｜ 累计成本费用：**¥${op.cumulativeCost.toFixed(2)}** ｜ 经营利润：**¥${op.operatingProfit.toFixed(2)}**`);
+  if (op.hasResidualDoubleCountRisk) {
+    lines.push(`  - **[高危防重计预警]**：检测到上期残留「其他收入」¥${op.previousResidualInput.toFixed(2)}！若填表时不手动清空，将重复虚增收入 ¥${op.overReportedIfNotCleared.toFixed(2)}，多交冤枉个税 **¥${op.potentialOverpaidTaxIfNotCleared.toFixed(2)}**！`);
+  }
+  lines.push(`  - **B 表年度汇算备忘**：${op.formBCleanupReminder}`);
+  lines.push(`- **60,000 元基本减除额跨税目最优方案**：`);
+  lines.push(`  - 放「综合所得（工资侧）」年度总个税：¥${optNP.planComprehensiveSide.totalCombinedTax.toFixed(2)}`);
+  lines.push(`  - 放「经营所得（网店侧）」年度总个税：¥${optNP.planOperatingSide.totalCombinedTax.toFixed(2)}`);
+  lines.push(`  - **最优决策**：${optNP.explanation}（若已转登记为个体工商户享受 200 万内个税减半，还可额外再省 **¥${deductionOptimization.iitHalfReductionSavings.toFixed(2)}**）`);
+  lines.push('');
+
+  lines.push('## 五、 多店进货票 / 运费票合规自检');
+  lines.push('');
+  lines.push(`- **单均运费核验**：**¥${invoiceAudit.freightPerOrder.toFixed(2)} / 单**（正常区间 ¥${invoiceAudit.normalFreightRange[0].toFixed(2)} ~ ¥${invoiceAudit.normalFreightRange[1].toFixed(2)} / 单，状态：\`${invoiceAudit.freightStatus}\`）`);
+  lines.push(`- **进销毛利率核验**：**${invoiceAudit.documentedMarginPercent.toFixed(2)}%**（状态：\`${invoiceAudit.marginStatus}\`）`);
+  for (const a of invoiceAudit.alerts) {
+    lines.push(`  - [${a.level}] ${a.message}`);
+  }
+
+  return lines.join('\n');
+}
+
+
+    const EMBEDDED_SAMPLE_CSV = "订单编号,店铺名称,商品标题,订单状态,下单时间,确认收货时间,买家实付金额,退款金额,快递公司,运单号\n=\"XY2026001001\",青禾数码馆,无线双模机械键盘 87键,交易成功,2026-01-08 10:15:00,2026-01-12 14:20:00,460.00,0.00,中通快递,=\"ZT780001\"\n=\"XY2026001002\",青禾数码馆,Type-C 七合一扩展坞,交易成功,2026-01-09 19:02:00,2026-01-12 18:10:00,320.00,0.00,中通快递,=\"ZT780002\"\n=\"XY2026001003\",青禾数码馆,4K 便携显示器 15.6寸,交易成功,2026-01-20 11:30:00,2026-01-24 16:05:00,2680.00,0.00,顺丰速运,=\"SF900101\"\n=\"XY2026001004\",青禾数码馆,磁吸铝合金支架,交易成功,2026-01-21 09:40:00,2026-01-24 19:30:00,520.00,0.00,中通快递,=\"ZT780003\"\n=\"XY2026001005\",青禾数码馆,人体工学腕托垫,交易成功,2026-02-06 15:00:00,2026-02-10 12:00:00,690.00,0.00,圆通速递,=\"YT600201\"\n=\"XY2026001006\",青禾数码馆,雷电4 高速数据线套装,交易成功,2026-02-18 20:10:00,2026-02-22 10:45:00,4850.00,150.00,顺丰速运,=\"SF900102\"\n=\"XY2026001007\",青禾数码馆,桌面增高架实木款,交易成功,2026-03-11 13:25:00,2026-03-15 17:40:00,890.00,0.00,京东快递,=\"JD300101\"\n=\"XY2026001008\",青禾数码馆,NAS 四盘位准系统,交易成功,2026-03-19 09:12:00,2026-03-23 15:20:00,6400.00,0.00,顺丰速运,=\"SF900103\"\n=\"XY2026001009\",青禾数码馆,Wi-Fi 7 双频路由器,交易成功,2026-03-29 22:18:00,2026-04-03 11:05:00,1850.00,0.00,京东快递,=\"JD300102\"\n=\"XY2026001010\",青禾数码馆,静音蓝牙鼠标,交易成功,2026-04-14 14:00:00,2026-04-18 09:30:00,580.00,0.00,中通快递,=\"ZT780010\"\n=\"XY2026001011\",青禾数码馆,客制化轴体礼盒 110颗,交易成功,2026-05-14 10:20:00,2026-05-18 13:15:00,626.00,0.00,中通快递,=\"ZT780011\"\n=\"XY2026001012\",青禾数码馆,PBT 热升华键帽大全套,交易成功,2026-05-15 16:40:00,2026-05-18 20:05:00,380.00,0.00,中通快递,=\"ZT780012\"\n=\"XY2026001013\",青禾数码馆,迷你主机准系统 R7,交易成功,2026-05-24 11:00:00,2026-05-28 16:50:00,7600.00,0.00,顺丰速运,=\"SF900110\"\n=\"XY2026001014\",青禾数码馆,显示器挂灯高显色,交易成功,2026-06-08 19:45:00,2026-06-12 10:15:00,740.00,0.00,圆通速递,=\"YT600210\"\n=\"XY2026001015\",青禾数码馆,高速移动固态硬盘 2TB,交易成功,2026-06-19 21:00:00,2026-06-24 14:30:00,5200.00,200.00,顺丰速运,=\"SF900111\"\n=\"XY2026001016\",青禾数码馆,桌面多孔氮化镓充电站,交易成功,2026-07-10 08:30:00,2026-07-14 15:10:00,920.00,0.00,京东快递,=\"JD300120\"\n=\"XY2026001017\",青禾数码馆,全高清视频采集卡,交易成功,2026-07-22 17:20:00,2026-07-26 11:40:00,4300.00,0.00,顺丰速运,=\"SF900120\"\n=\"XY2026001018\",青禾数码馆,降噪麦克风悬臂套装,交易关闭,2026-08-05 12:00:00,,1299.00,1299.00,,\n=\"XY2026001019\",青禾数码馆,万兆电口交换机 8口,交易成功,2026-08-15 14:50:00,2026-08-19 18:00:00,6800.00,0.00,顺丰速运,=\"SF900121\"\n=\"XY2026001020\",青禾数码馆,硅胶理线磁吸扣,交易成功,2026-09-04 09:15:00,2026-09-08 16:20:00,450.00,0.00,中通快递,=\"ZT780020\"\n=\"XY2026001021\",青禾数码馆,雷电扩展阵列硬盘盒,交易成功,2026-09-18 20:30:00,2026-09-23 12:10:00,5900.00,0.00,顺丰速运,=\"SF900122\"\n=\"XY2026001022\",青禾数码馆,双盘位拷贝底座,交易成功,2026-10-03 10:00:00,2026-10-07 14:00:00,860.00,0.00,中通快递,=\"ZT780030\"\n=\"XY2026001023\",青禾数码馆,便携式投影幕布套装,交易成功,2026-10-09 16:15:00,2026-10-13 19:20:00,3850.00,0.00,京东快递,=\"JD300130\"\n=\"XY2026001024\",青禾数码馆,铝合金笔记本立式底座,交易成功,2026-10-11 11:30:00,2026-10-15 21:10:00,640.00,0.00,中通快递,=\"ZT780031\"\n=\"XY2026001025\",青禾数码馆,工作室监听音箱一对,交易成功,2026-10-18 15:00:00,2026-10-22 13:45:00,8200.00,0.00,顺丰速运,=\"SF900140\"\n=\"XY2026001026\",青禾数码馆,专业调音台声卡套装,交易成功,2026-11-05 20:10:00,2026-11-10 16:30:00,9600.00,0.00,顺丰速运,=\"SF900141\"\n=\"XY2026001027\",青禾数码馆,无线图传发射接收器,交易成功,2026-11-21 13:00:00,2026-11-26 11:20:00,7400.00,0.00,顺丰速运,=\"SF900142\"\n=\"XY2026001028\",青禾数码馆,多机位导播切换台,交易成功,2026-12-08 18:40:00,2026-12-13 15:00:00,11500.00,0.00,顺丰速运,=\"SF900143\"\n=\"XY2026001029\",青禾数码馆,冷靴补光灯便携款,已发货待确认收货,2026-12-27 19:00:00,,680.00,0.00,中通快递,=\"ZT780099\"\n";
+    const EMBEDDED_SAMPLE_CONFIG = {
+  "cutoffDate": "2026-10-15",
+  "platformReportedQuarters": [16660.00, 16776.00, 18370.00],
+  "previousOtherIncomeResidual": 12500.00,
+  "costRate": 0.90,
+  "annualWageGross": 144000,
+  "annualSocialInsurance": 21600,
+  "annualSpecialAdditional": 18000,
+  "purchaseInvoiceYuan": 82800,
+  "freightInvoiceYuan": 238
+};
+
+    const state = {
+      lang: 'zh',
+      parsedCsv: null,
+      fileName: '',
+      surtaxRegion: 'county',
+      activeTab: 'overview',
+      dayFilter: 'all',
+      orderFilter: 'all',
+      lastReport: null
+    };
+
+    const I18N = {
+      zh: {
+        brandTitle: '中国个人网店 / 个体户 2026 新规税务精算台',
+        offlineText: '纯本地离线核算 · 零网络请求',
+        sampleBtn: '体验仿真示例账本',
+        reimportBtn: '更换订单表',
+        importCsv: '导入订单 CSV',
+        exportCsv: '导出备查 CSV 底稿 (3表)',
+        paramTitle: '精算参数配置',
+        tabOverview: '分界与双口径总表',
+        tabDaily: '按日1000元增值税台账',
+        tabDeduct: '6万免征额与发票体检',
+        tabOrders: '完结订单备查明细'
+      },
+      en: {
+        brandTitle: 'China Indie E-Commerce 2026 Tax Workbench',
+        offlineText: '100% Local Offline · Zero Network Calls',
+        sampleBtn: 'Load 2026 Synthetic Demo',
+        reimportBtn: 'Switch CSV',
+        importCsv: 'Import Order CSV',
+        exportCsv: 'Export Audit CSVs (3 Files)',
+        paramTitle: 'Tax Parameters',
+        tabOverview: 'Entity Split & Filing',
+        tabDaily: 'Daily 1,000 CNY VAT Ledger',
+        tabDeduct: '60k Deduction & Invoice Audit',
+        tabOrders: 'Completed Orders'
+      }
+    };
+
+    function fmtMoney(num) {
+      const val = Number(num || 0);
+      const sign = val < 0 ? '-' : '';
+      const abs = Math.abs(val).toFixed(2);
+      const parts = abs.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return sign + '¥' + parts[0] + '.' + parts[1];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function readConfigFromInputs() {
+      const cutoffVal = document.getElementById('cutoffInput').value.trim();
+      const platText = document.getElementById('platIncomeInput').value.trim();
+      const platArr = platText
+        ? platText.split(/[,，]/).map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n >= 0)
+        : null;
+
+      return {
+        cutoffDate: cutoffVal || null,
+        surtaxRegion: state.surtaxRegion,
+        costRate: Math.min(1, Math.max(0, Number(document.getElementById('costRateInput').value || 90) / 100)),
+        previousOtherIncomeResidual: Math.max(0, Number(document.getElementById('residualInput').value || 0)),
+        platformReportedQuarters: platArr && platArr.length > 0 ? platArr : null,
+        annualWageGross: Math.max(0, Number(document.getElementById('wageInput').value || 0)),
+        annualSocialInsurance: Math.max(0, Number(document.getElementById('socialInput').value || 0)),
+        annualSpecialAdditional: Math.max(0, Number(document.getElementById('specialInput').value || 0)),
+        purchaseInvoiceYuan: Math.max(0, Number(document.getElementById('purchaseInvInput').value || 0)),
+        freightInvoiceYuan: Math.max(0, Number(document.getElementById('freightInvInput').value || 0))
+      };
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.getElementById('uiBrandTitle').textContent = t.brandTitle;
+      document.getElementById('uiOfflineText').textContent = t.offlineText;
+      document.getElementById('uiSampleBtnText').textContent = t.sampleBtn;
+      document.getElementById('uiReimportText').textContent = t.reimportBtn;
+      document.getElementById('uiPrimaryBtnText').textContent = state.parsedCsv ? t.exportCsv : t.importCsv;
+      document.getElementById('uiParamTitle').textContent = t.paramTitle;
+      document.getElementById('tabBtnOverview').textContent = t.tabOverview;
+      document.getElementById('tabBtnDaily').textContent = t.tabDaily;
+      document.getElementById('tabBtnDeduct').textContent = t.tabDeduct;
+      document.getElementById('tabBtnOrders').textContent = t.tabOrders;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function recomputeAndRender() {
+      if (!state.parsedCsv) return;
+      const cfg = readConfigFromInputs();
+      const rpt = analyzeEcommerceTax(state.parsedCsv, cfg);
+      state.lastReport = rpt;
+
+      document.getElementById('emptyDropzone').style.display = 'none';
+      document.getElementById('dashboardContent').style.display = 'block';
+      document.getElementById('reimportBtn').style.display = 'inline-flex';
+      applyLanguage();
+
+      const metaEl = document.getElementById('fileMetaTag');
+      metaEl.textContent = '已载入 ' + rpt.meta.yearCompletedOrders + '笔完结';
+      metaEl.title = state.fileName + ' (' + rpt.meta.yearCompletedOrders + '笔已确认收货订单)';
+      document.getElementById('summaryRightNote').textContent =
+        '核算年度 ' + rpt.meta.taxYear + '年 · 已自动过滤未收货/关闭单 ' + rpt.meta.excludedRows + '笔';
+
+      // Top Banners (Anti-double-counting & Marginal tax-separation highlights)
+      const banners = [];
+      const op = rpt.operatingReconciliation;
+      if (op.hasResidualDoubleCountRisk) {
+        banners.push(
+          '<div class="banner banner-danger"><div><strong>个税 A 表防重计提醒：</strong>检测到上期「其他收入」残留 <strong>' +
+            fmtMoney(op.previousResidualInput) +
+            '</strong>。平台同步前 ' +
+            op.syncedQuarterCount +
+            ' 季收入后，填表时务必先清空该框并仅填未同步收尾段 <strong>' +
+            fmtMoney(op.correctOtherIncomeToFill) +
+            '</strong>，否则将重复计入收入并多缴个税 <strong>' +
+            fmtMoney(op.potentialOverpaidTaxIfNotCleared) +
+            '</strong>。</div></div>'
+        );
+      }
+      const pv = rpt.vatComparison.preCutoffNaturalPerson;
+      if (pv.marginalExemptDays > 0) {
+        banners.push(
+          '<div class="banner banner-positive"><div><strong>价税分离临界省税识别：</strong>共发现 <strong>' +
+            pv.marginalExemptDays +
+            ' 天</strong>单日含税销售额虽满 ¥1,000，但按 1% 价税分离折算不含税销售额未达 ¥1,000.00 起征点，依法全额免征增值税。</div></div>'
+        );
+      }
+      document.getElementById('alertBannerSlot').innerHTML = banners.join('');
+
+      // 4 KPI Cards
+      const cf = rpt.vatComparison.fullYearCounterfactual;
+      document.getElementById('kpi1Value').textContent = fmtMoney(pv.remainingUnpaidVatAndSurtax);
+      document.getElementById('kpi1Sub').textContent =
+        '免税 ' + pv.exemptDays + '天 / 应税 ' + pv.taxableDays + '天 · 申报期至 ' + rpt.meta.naturalPersonVatDeadline;
+
+      document.getElementById('kpi2Value').textContent = fmtMoney(
+        rpt.meta.cutoffDate ? cf.vatSavedSinceCutoff : cf.vatWouldSaveIfLicensedFullYear
+      );
+      document.getElementById('kpi2Sub').textContent = rpt.meta.cutoffDate
+        ? '亮照后已省 ' + fmtMoney(cf.vatSavedSinceCutoff) + ' · 若年初办照全年省 ' + fmtMoney(cf.vatWouldSaveIfLicensedFullYear)
+        : '对比全年未办照按日计税可省总额';
+
+      document.getElementById('kpi3Value').textContent = fmtMoney(op.correctOtherIncomeToFill);
+      document.getElementById('kpi3Sub').textContent =
+        '未同步收尾段 ' + op.tailOrderCount + '笔 · 核验总收入 ' + fmtMoney(op.verifiedTotalRevenue);
+
+      const optNP = rpt.deductionOptimization.asNaturalPerson;
+      document.getElementById('kpi4Value').textContent = fmtMoney(optNP.taxSaved);
+      document.getElementById('kpi4Tag').textContent =
+        '运费 ' + fmtMoney(rpt.invoiceAudit.freightPerOrder).replace('.00', '') + '/单';
+      document.getElementById('kpi4Sub').textContent =
+        optNP.recommendedPlan === 'COMPREHENSIVE_SIDE'
+          ? '推荐留在「综合所得(工资侧)」扣除'
+          : '推荐放入「经营所得(网店侧)」扣除';
+
+      // Tab 1: Split Table
+      const sPre = rpt.splitSummary.preCutoff;
+      const sPost = rpt.splitSummary.postCutoff;
+      document.getElementById('splitTableBody').innerHTML = [
+        '<tr><td class="nowrap"><strong>' + escapeHtml(sPre.stageLabel) + '</strong></td><td class="tnum nowrap">' + escapeHtml(sPre.dateRange) + '</td><td class="num">' + sPre.orderCount + '笔</td><td class="num">' + fmtMoney(sPre.grossSales) + '</td><td class="num">' + fmtMoney(sPre.refundAmount) + '</td><td class="num"><strong>' + fmtMoney(sPre.netSales) + '</strong></td><td class="nowrap">日不含税满 ¥1,000 征 1%</td></tr>',
+        '<tr><td class="nowrap"><strong>' + escapeHtml(sPost.stageLabel) + '</strong></td><td class="tnum nowrap">' + escapeHtml(sPost.dateRange) + '</td><td class="num">' + sPost.orderCount + '笔</td><td class="num">' + fmtMoney(sPost.grossSales) + '</td><td class="num">' + fmtMoney(sPost.refundAmount) + '</td><td class="num"><strong>' + fmtMoney(sPost.netSales) + '</strong></td><td class="nowrap">小规模季 &le; ¥300,000 免征</td></tr>'
+      ].join('');
+
+      document.getElementById('formAPeriodBadge').textContent = '税款所属期：' + op.taxPeriod;
+      document.getElementById('formATableBody').innerHTML = [
+        '<tr><td>平台销售货物收入 (前' + op.syncedQuarterCount + '季预填)</td><td class="num">' + fmtMoney(op.platformSyncedIncome) + '</td><td>与本地确认收货口径尾差 ' + op.syncVariancePercent + '%（&le;0.2% 属跨季退款正常容差）</td></tr>',
+        '<tr><td><strong>其他收入 (手工填写栏)</strong></td><td class="num"><strong>' + fmtMoney(op.correctOtherIncomeToFill) + '</strong></td><td>填报前必先删除系统继承的上期残留值；仅填尚未进入季度同步的 ' + op.tailOrderCount + '笔收尾净额</td></tr>',
+        '<tr><td>校验收入总额</td><td class="num">' + fmtMoney(op.verifiedTotalRevenue) + '</td><td>平台销售货物收入 + 其他收入</td></tr>',
+        '<tr><td>累计成本费用合计</td><td class="num">' + fmtMoney(op.cumulativeCost) + '</td><td>采购货本 + 快递物流包材 + 平台基础服务费</td></tr>',
+        '<tr><td>次年 1~3 月《B表》汇算备忘</td><td class="num">' + fmtMoney(0) + '</td><td>' + escapeHtml(op.formBCleanupReminder) + '</td></tr>'
+      ].join('');
+
+      document.getElementById('quarterDualBody').innerHTML = rpt.quarterlyDualCaliber
+        .map((q) =>
+          '<tr><td class="tnum">' + q.quarter + '</td><td class="num">' + q.confirmOrderCount + '笔</td><td class="num"><strong>' + fmtMoney(q.confirmNetSales) + '</strong></td><td class="num">' + q.orderTimeCount + '笔</td><td class="num">' + fmtMoney(q.orderTimeNetSales) + '</td><td class="num">' + fmtMoney(q.caliberDiffYuan) + '</td></tr>'
+        )
+        .join('');
+
+      renderDailyTable();
+      renderDeductAndInvoiceTab();
+      renderOrdersTable();
+    }
+
+    function renderDailyTable() {
+      const rpt = state.lastReport;
+      if (!rpt) return;
+      let list = rpt.vatComparison.preCutoffNaturalPerson.dailyBreakdown;
+      if (state.dayFilter === 'exempt') list = list.filter((d) => !d.isTaxable);
+      if (state.dayFilter === 'taxable') list = list.filter((d) => d.isTaxable);
+
+      document.getElementById('dailyVatBody').innerHTML = list.length === 0
+        ? '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:24px;">当前筛选条件下无记录</td></tr>'
+        : list.map((d) => {
+            const badge = d.isTaxable
+              ? '<span class="tag-highlight">达标应税 (&ge;1000)</span>'
+              : (d.isMarginalExempt
+                  ? '<span class="tag-neutral">临界免征 (价税分离&lt;1000)</span>'
+                  : '<span class="tag-neutral">未达起征点免税</span>');
+            return '<tr><td class="tnum">' + d.date + '</td><td class="tnum">' + d.quarter + '</td><td class="num">' + d.orderCount + '笔</td><td class="num">' + fmtMoney(d.netSales) + '</td><td class="num">' + fmtMoney(d.exTaxSales) + '</td><td>' + badge + '</td><td class="num">' + fmtMoney(d.vat) + '</td><td class="num">' + fmtMoney(d.surtax) + '</td><td class="num"><strong>' + fmtMoney(d.totalTax) + '</strong></td></tr>';
+          }).join('');
+    }
+
+    function renderDeductAndInvoiceTab() {
+      const rpt = state.lastReport;
+      if (!rpt) return;
+      const opt = rpt.deductionOptimization.asNaturalPerson;
+      const pA = opt.planComprehensiveSide;
+      const pB = opt.planOperatingSide;
+      const aWin = opt.recommendedPlan === 'COMPREHENSIVE_SIDE';
+
+      document.getElementById('deductBestBadge').textContent =
+        '最优方案可省 ' + fmtMoney(opt.taxSaved) + (rpt.deductionOptimization.iitHalfReductionSavings > 0 ? ' · 转个体户减半再省 ' + fmtMoney(rpt.deductionOptimization.iitHalfReductionSavings) : '');
+
+      function cardHtml(plan, isWinner) {
+        return '<div class="compare-box ' + (isWinner ? 'recommended' : '') + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<strong style="font-size:15px;">' + escapeHtml(plan.label) + '</strong>' +
+          (isWinner ? '<span class="tag-highlight">推荐省税方案</span>' : '<span class="tag-neutral">备选对比</span>') +
+          '</div>' +
+          '<div class="kv-list">' +
+          '<div class="kv-row"><span class="kv-key">综合所得应纳税所得额 (税率 ' + Math.round(plan.comprehensiveMarginalRate * 100) + '%)</span><span class="kv-val">' + fmtMoney(plan.comprehensiveTaxable) + '</span></div>' +
+          '<div class="kv-row"><span class="kv-key">综合所得年度个税</span><span class="kv-val">' + fmtMoney(plan.comprehensiveTax) + '</span></div>' +
+          '<div class="kv-row"><span class="kv-key">经营所得应纳税所得额 (税率 ' + Math.round(plan.operatingMarginalRate * 100) + '%)</span><span class="kv-val">' + fmtMoney(plan.operatingTaxable) + '</span></div>' +
+          '<div class="kv-row"><span class="kv-key">经营所得年度个税</span><span class="kv-val">' + fmtMoney(plan.operatingTax) + '</span></div>' +
+          '<div class="kv-row" style="padding-top:6px;border-top:1px solid var(--border-main);"><strong>两项合并年度总个税</strong><strong class="kv-val">' + fmtMoney(plan.totalCombinedTax) + '</strong></div>' +
+          '</div></div>';
+      }
+
+      document.getElementById('deductCompareGrid').innerHTML = cardHtml(pA, aWin) + cardHtml(pB, !aWin);
+
+      const inv = rpt.invoiceAudit;
+      document.getElementById('freightStatusBadge').textContent = '单均运费 ' + fmtMoney(inv.freightPerOrder) + '/单';
+      document.getElementById('invoiceAlertsBox').innerHTML = inv.alerts
+        .map((a) => {
+          const cls = a.level === 'HIGH' ? 'banner-danger' : (a.level === 'WARN' ? 'banner-warn' : 'banner-positive');
+          return '<div class="banner ' + cls + '" style="margin-bottom:8px;"><div>' + escapeHtml(a.message) + '</div></div>';
+        })
+        .join('');
+
+      document.getElementById('invoiceCheckBody').innerHTML = [
+        '<tr><td>单均运费指标 (运费发票 ÷ 净成交单数)</td><td class="num">' + fmtMoney(inv.freightPerOrder) + '/单</td><td class="tnum">¥' + inv.normalFreightRange[0].toFixed(2) + ' ~ ¥' + inv.normalFreightRange[1].toFixed(2) + '/单</td><td>' + (inv.freightStatus === 'PASS' ? '正常合规区间' : inv.freightStatus) + '</td></tr>',
+        '<tr><td>票面进销毛利率 ((净销额 - 有票总成本) ÷ 净销额)</td><td class="num">' + inv.documentedMarginPercent.toFixed(2) + '%</td><td class="tnum">&ge; 0.00% (防长期进销倒挂)</td><td>' + (inv.marginStatus === 'PASS' ? '进销匹配正常' : inv.marginStatus) + '</td></tr>',
+        '<tr><td>采购进货普票 + 快递普票 + 平台费凭证合计</td><td class="num">' + fmtMoney(inv.totalDocumentedCostYuan) + '</td><td class="tnum">对应净销售额 ' + fmtMoney(inv.netSalesYuan) + '</td><td>共覆盖 ' + inv.orderCount + '笔完结单 (' + inv.shippedOrders + '笔含物流单号)</td></tr>'
+      ].join('');
+    }
+
+    function renderOrdersTable() {
+      const rpt = state.lastReport;
+      if (!rpt) return;
+      const cutoff = rpt.meta.cutoffDate;
+      let list = rpt._completedOrders || [];
+      if (state.orderFilter === 'pre' && cutoff) list = list.filter((o) => o.confirmTime.isoDate <= cutoff);
+      if (state.orderFilter === 'post' && cutoff) list = list.filter((o) => o.confirmTime.isoDate > cutoff);
+
+      document.getElementById('ordersTableBody').innerHTML = list.slice(0, 300).map((o, i) => {
+        const isPost = cutoff && o.confirmTime.isoDate > cutoff;
+        const stageTag = isPost
+          ? '<span class="tag-highlight">新个体户段</span>'
+          : '<span class="tag-neutral">自然人段</span>';
+        return '<tr><td class="tnum">' + (i + 1) + '</td><td>' + stageTag + '</td><td class="tnum">' + o.confirmTime.isoDateTime + '</td><td class="tnum">' + escapeHtml(o.orderNo) + '</td><td>' + escapeHtml(o.shopName) + '</td><td>' + escapeHtml(o.itemTitle) + '</td><td class="num">' + fmtMoney(centsToYuan(o.grossCents)) + '</td><td class="num">' + fmtMoney(centsToYuan(o.refundCents)) + '</td><td class="num"><strong>' + fmtMoney(centsToYuan(o.netCents)) + '</strong></td><td>' + escapeHtml(o.expressName || '-') + '</td></tr>';
+      }).join('');
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportThreeWorkingPapers() {
+      if (!state.lastReport) return;
+      const yr = state.lastReport.meta.taxYear;
+      downloadTextFile(yr + '_01_税务精算汇总底稿.csv', buildSummaryCsv(state.lastReport));
+      setTimeout(() => downloadTextFile(yr + '_02_按日1000元增值税筛查台账.csv', buildDailyVatCsv(state.lastReport)), 180);
+      setTimeout(() => downloadTextFile(yr + '_03_逐笔完结订单备查明细.csv', buildOrderDetailCsv(state.lastReport)), 360);
+      showToast('已生成并导出 3 份 UTF-8-BOM 税务备查 CSV 底稿');
+    }
+
+    function loadSampleData() {
+      document.getElementById('cutoffInput').value = EMBEDDED_SAMPLE_CONFIG.cutoffDate;
+      document.getElementById('platIncomeInput').value = EMBEDDED_SAMPLE_CONFIG.platformReportedQuarters.join(', ');
+      document.getElementById('residualInput').value = EMBEDDED_SAMPLE_CONFIG.previousOtherIncomeResidual;
+      document.getElementById('costRateInput').value = (EMBEDDED_SAMPLE_CONFIG.costRate * 100).toFixed(1);
+      document.getElementById('wageInput').value = EMBEDDED_SAMPLE_CONFIG.annualWageGross;
+      document.getElementById('socialInput').value = EMBEDDED_SAMPLE_CONFIG.annualSocialInsurance;
+      document.getElementById('specialInput').value = EMBEDDED_SAMPLE_CONFIG.annualSpecialAdditional;
+      document.getElementById('purchaseInvInput').value = EMBEDDED_SAMPLE_CONFIG.purchaseInvoiceYuan;
+      document.getElementById('freightInvInput').value = EMBEDDED_SAMPLE_CONFIG.freightInvoiceYuan;
+
+      state.parsedCsv = parseOrderCsv(EMBEDDED_SAMPLE_CSV);
+      state.fileName = 'sample-orders-2026.csv';
+      recomputeAndRender();
+      showToast('已加载 2026 仿真示例账本（全部计算均在本地完成）');
+    }
+
+    function handleUploadedFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          state.parsedCsv = parseOrderCsv(ev.target.result, { fallbackOrderTimeAsConfirm: true });
+          state.fileName = file.name;
+          document.getElementById('platIncomeInput').value = '';
+          recomputeAndRender();
+          showToast('成功解析 ' + state.parsedCsv.completedCount + ' 笔已确认收货订单 (' + state.parsedCsv.encoding.toUpperCase() + ')');
+        } catch (err) {
+          alert('CSV 解析失败：' + (err.message || err));
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Bind UI Events
+    document.getElementById('loadSampleBtn').addEventListener('click', loadSampleData);
+    document.getElementById('emptySampleBtn').addEventListener('click', loadSampleData);
+    document.getElementById('emptyImportBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('csvFileInput').click();
+    });
+    document.getElementById('reimportBtn').addEventListener('click', () => {
+      document.getElementById('csvFileInput').click();
+    });
+    document.getElementById('primaryActionBtn').addEventListener('click', () => {
+      if (state.parsedCsv) exportThreeWorkingPapers();
+      else document.getElementById('csvFileInput').click();
+    });
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    const dz = document.getElementById('emptyDropzone');
+    dz.addEventListener('click', () => document.getElementById('csvFileInput').click());
+    window.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    window.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleUploadedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById('clearCutoffLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('cutoffInput').value = '';
+      recomputeAndRender();
+    });
+
+    ['cutoffInput', 'costRateInput', 'residualInput', 'platIncomeInput', 'wageInput', 'socialInput', 'specialInput', 'purchaseInvInput', 'freightInvInput'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', recomputeAndRender);
+    });
+
+    document.querySelectorAll('[data-surtax]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-surtax]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.surtaxRegion = btn.getAttribute('data-surtax');
+        recomputeAndRender();
+      });
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.getAttribute('data-tab');
+        state.activeTab = tab;
+        document.getElementById('tabPanelOverview').style.display = tab === 'overview' ? 'block' : 'none';
+        document.getElementById('tabPanelDaily').style.display = tab === 'dailyvat' ? 'block' : 'none';
+        document.getElementById('tabPanelDeduct').style.display = tab === 'deduct' ? 'block' : 'none';
+        document.getElementById('tabPanelOrders').style.display = tab === 'orders' ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('[data-dayfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dayfilter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.dayFilter = btn.getAttribute('data-dayfilter');
+        renderDailyTable();
+      });
+    });
+
+    document.querySelectorAll('[data-ordfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ordfilter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.orderFilter = btn.getAttribute('data-ordfilter');
+        renderOrdersTable();
+      });
+    });
+
+    document.getElementById('langZhBtn').addEventListener('click', () => {
+      state.lang = 'zh';
+      document.getElementById('langZhBtn').classList.add('active');
+      document.getElementById('langEnBtn').classList.remove('active');
+      applyLanguage();
+    });
+    document.getElementById('langEnBtn').addEventListener('click', () => {
+      state.lang = 'en';
+      document.getElementById('langEnBtn').classList.add('active');
+      document.getElementById('langZhBtn').classList.remove('active');
+      applyLanguage();
+    });
+
+    // Auto-load synthetic demo if ?demo=1 is passed (handy for instant preview & visual QA)
+    if (location.search.includes('demo=1')) {
+      loadSampleData();
+    }
+  </script>
+</body>
+</html>

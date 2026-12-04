@@ -1,0 +1,46 @@
+{
+  "name": "xianyu-tax-skill",
+  "version": "1.0.0",
+  "description": "Zero-dependency 2026 China e-commerce seller tax calculator, individual-to-sole-proprietor cutoff splitter, daily 1,000 CNY VAT threshold filter & offline workbench (Xianyu / Goofish / Taobao / Pinduoduo / Douyin CSV)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CHANPAJN/xianyu-tax-skill.git"
+  },
+  "homepage": "https://github.com/CHANPAJN/xianyu-tax-skill#readme",
+  "bin": {
+    "xianyu-tax": "./cli/xianyu-tax.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "src/",
+    "cli/",
+    "scripts/",
+    "web/",
+    "examples/",
+    "references/"
+  ],
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "agent-skill",
+    "claude-code",
+    "antigravity",
+    "xianyu",
+    "goofish",
+    "taobao",
+    "china-tax",
+    "vat-2026",
+    "sole-proprietor",
+    "ecommerce-accounting"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
