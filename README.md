@@ -1,57 +1,61 @@
-# xianyu-tax-skill
+# 中国个人电商与个体工商户 2026 新规税务精算引擎
 
-**English** | [简体中文](./README.zh-CN.md)
+零第三方依赖、**100% 本地离线运行的电商税务确定性精算命令行工具、单文件可视化工作台与 AI Agent Skill**。
 
-Zero-dependency, 100% offline **2026 China Individual Online Shop & Sole Proprietor Tax Calculator, CLI, Single-File Web Workbench, and AI Agent Skill** for domestic e-commerce sellers (Xianyu / Goofish Pro / Taobao Qianniu / Pinduoduo / Douyin E-commerce).
-
-Import raw platform order CSV exports (UTF-8 or Windows GBK/GB18030) to deterministically split **unlicensed natural-person stages vs. newly registered sole proprietorships (`个体工商户`)**, filter out exempt days under China's **2026 VAT Law `1,000 CNY` daily threshold**, prevent Individual Income Tax Form A/B (`其他经营所得`) double-counting, optimize the annual `60,000 CNY` basic deduction across salary and shop income, and audit purchase/freight invoices.
+不联网、不上传任何财务账单。导入电商后台导出的订单明细 CSV，1 秒算清**「自然人切新个体户换照分界收入 + 2026 新《增值税法》按日 1,000 元免税日剔除 + 个税《经营所得 A/B 表》防重计核验 + 年度 6 万免征额跨税率最优分配 + 进货与运费发票合规体检」**，一键导出 3 张标准 UTF-8-BOM 税务备查底稿。
 
 ---
 
-## Why This Exists
+## 解决哪 4 个核心算账痛点？
 
-With the enforcement of China's **Internet Platform Tax Information Reporting Rules** (*State Council Decree No. 810* & *STA Announcement [2025] No. 15*) and the **PRC Value-Added Tax Law** (effective January 1, 2026), individual online sellers on Xianyu, Taobao, and Douyin face four concrete calculation traps that generic accounting prompts fail to handle deterministically:
+自《互联网平台企业涉税信息报送规定》（国务院令第 810 号 / 税务总局 2025 年第 15 号公告）与 **2026 年 1 月 1 日《中华人民共和国增值税法》**正式施行以来，个人电商经营者与新转登记个体工商户普遍面临四个极易算错或多交税的实操难题：
 
-1. **Mid-Year Entity Transition (`Natural Person -> Sole Proprietor`)**:
-   Platforms report quarterly revenue to tax authorities strictly by **buyer confirmation / settlement timestamp (`confirm_time`)**, not order creation time (`order_time`). Splitting mid-quarter transitions on the wrong timestamp produces mismatches against pre-filled tax bureau records.
-2. **2026 VAT Law `1,000 CNY` Daily Threshold vs. `300,000 CNY` Quarterly Exemption**:
-   Under *MOF & STA Announcement [2026] No. 10*, unregistered natural persons selling goods are taxed per occurrence (aggregated by calendar day) with a **tax-exclusive daily threshold of `1,000 CNY`** (days below `¥1,000.00` tax-exclusive—including marginal days between `¥1,000.00` and `¥1,009.99` tax-inclusive at the 1% VAT rate—are 100% exempt, and taxable days enjoy a statutory interest-free filing window until **June 30 of the following year** under Art. 44 of the *VAT Implementation Regulations*). Once registered as a Sole Proprietor, small-scale taxpayers enjoy a **`300,000 CNY` quarterly VAT exemption**.
-3. **IIT Form A/B (`其他经营所得`) Carry-Over Double-Counting & `60,000 CNY` Deduction Split**:
-   When platforms sync Q1–Q3 sales into `平台销售货物收入`, the official Individual Income Tax App still carries forward previous manual entries in `其他收入`, causing sellers to accidentally pay tax twice on earlier quarters if left uncleared. Meanwhile, part-time sellers with day-job salaries need exact multi-bracket math to decide whether claiming the annual `60,000 CNY` basic deduction on **Comprehensive Income (Salary)** or **Operating Income (Shop)** yields lower combined tax.
-4. **Cross-Entity Freight & Purchase Invoice Distortion**:
-   Accidentally billing courier or purchase invoices from a lump-sum (`定期定额`) store to a book-audited (`查账征收`) store inflates `freight invoice ÷ net order count` or creates negative gross margins that trigger tax risk alerts.
-
----
-
-## Core Capabilities
-
-- **Adaptive Multi-Platform CSV/TSV Parser (`src/csv-parser.mjs`)**: Auto-detects UTF-8, UTF-8-BOM, and Windows `GB18030/GBK` byte streams; strips Excel `="123"` / `\t` anti-scientific wrappers; maps headers from Xianyu, Goofish Pro, Taobao/Qianniu, Pinduoduo, and Douyin; filters out unconfirmed, cancelled, and fully refunded orders.
-- **2026 VAT Daily Threshold & Counterfactual Engine (`src/tax-engine.mjs`)**: Computes cent-exact daily tax-exclusive revenue, isolates `< 1,000 CNY` exempt days (highlighting marginal tax-separation saves), applies 1% reduced VAT + half-rate local surtaxes (`6%` urban / `5%` county / `3%` rural), and quantifies exact VAT saved after registering a business license.
-- **Form A/B Reconciler & `60,000 CNY` Optimizer**: Computes the exact unsynced tail revenue for `其他收入`, flags residual double-counting risks, and compares 7-bracket Comprehensive IIT against 5-bracket Operating IIT (with/without the 50% Sole Proprietor IIT reduction under *Announcement [2023] No. 12*).
-- **Invoice Compliance Self-Auditor**: Validates `Freight Invoice ÷ Completed Orders` and revenue-to-cost gross margins across single or multiple shop accounts.
-- **Single-File Offline Web Workbench (`web/index.html`)**: Open directly via `file://` in any browser—drag & drop CSVs locally, inspect daily ledgers, switch between Chinese and English UI, and export 3 UTF-8-BOM CSV audit working papers.
+1. **年中补办个体户营业执照，前后订单怎么切分？**
+   平台按季度向税务机关报送的是 **`确认收货结算时间（confirm_time）`** 净销售额，而非店铺后台默认展示的下单付款时间。换照分界日如果按下单时间切分，算出来的金额永远与税务局预填数据对不上。
+2. **2026 新《增值税法》按日 1,000 元免税日怎么剔除？办照前后到底差多少钱？**
+   未办照自然人销售货物，单日不含税销售额未满 `¥1,000.00` 免征增值税（在 1% 征收率下，单日含税净额在 `¥1,000.00 ~ ¥1,009.99` 之间经价税分离后不含税销售额其实不到 1,000 元，整日全免）；且自然人按次纳税的法定清缴期截至**次年 6 月 30 日前**（期内 0 滞纳金）。办理个体户执照后则直接适用**季度 30 万元免征增值税**。手工从上千笔订单中逐日筛查极易漏剔。
+3. **个税《其他经营所得 A/B 表》旧值残留导致重复计税**
+   平台将前几个季度销售额同步进「平台销售货物收入」栏后，个人所得税 App 进入计税页时，仍会自动继承上期手工填在「其他收入」框里的旧金额。填报前若未手动清零，前期流水就会被白白重复计税两遍。同时，有外部工资收入的兼职经营者，还需跨 7 级综合所得税率表与 5 级经营所得税率表精确测算年度 **`¥60,000` 基本减除费用**放在哪一侧总税负最低。
+4. **多店铺混开发票触发单均运费与进销倒挂预警**
+   误将定期定额大店的快递发票或采购发票开到查账征收小店抬头下，会导致 `快递运费发票总额 ÷ 净成交订单笔数`（单均运费）异常偏高，或出现账面负毛利进销倒挂。
 
 ---
 
-## Quick Start
+## 四大确定性精算模块
 
-### 1. Offline Browser Workbench (Zero Install)
+| 模块 | 输入项 | 输出结果与合规价值 |
+| :--- | :--- | :--- |
+| **1. 订单 CSV 解析与换照分界切分** | 电商平台导出的订单明细 CSV（自动识别 UTF-8 与 Windows GBK/GB18030 编码） | 自动剥离 `="123"` 科学计数法包裹、过滤关闭与未确认收货订单；按确认收货时间精确切分「亮照前自然人阶段」与「亮照后新个体户阶段」，附确认收货 vs 下单时间季度跨期差额对照表 |
+| **2. 2026 按日 1,000 元增值税剔除器** | 换照分界日、附加税地区档位（县城/镇 5%、市区 6%） | 逐日价税分离剔除不含税未满 1,000 元的免税日（单独识别含税过千但折算免税的临界省税日），直接对比算出办照前后增值税省税差额 |
+| **3. 个税 A/B 表防重计与 6 万免征额优化器** | 税局端已同步各季净额、上期其他收入残留额、全年税前工资与五险一金 | 输出 A 表「其他收入」唯一正确应填值、量化未清残留多缴的冤枉税、生成次年 B 表汇算清零提示，并对比 6 万减除额放工资侧 vs 经营所得侧的全年总个税（含个体户 200 万内个税减半测算） |
+| **4. 进货发票与运费发票合规体检器** | 采购进货发票金额、快递运费发票金额 | 自动核算单均运费（元/单）与票面进销毛利率，排查跨主体串开发票、进销倒挂与漏开月度快递电子普通发票 |
 
-Double-click `web/index.html` in any modern browser:
-- Click **Load 2026 Synthetic Demo** (`体验仿真示例账本`) to explore a realistic mid-year license transition dataset immediately;
-- Or drag and drop your exported platform `.csv` file to calculate and export 3 local CSV working papers.
+---
 
-### 2. Command-Line Interface (Node.js >= 18, Zero Dependencies)
+## 快速使用（3 种方式）
+
+### 方式一：双击打开单文件离线网页精算台（零安装）
+
+直接在浏览器中双击打开仓库内的单文件工作台：
+
+```text
+web/index.html
+```
+
+- 点击右上角 **「体验仿真示例账本」** 可直接预览完整跨季换照算账数据；
+- 将导出的订单 `.csv` 文件直接拖入窗口，调节左侧换照日期、成本率与工资参数即可实时重算，并一键下载 **3 份 UTF-8-BOM 税务备查底稿 CSV**。
+
+### 方式二：命令行直接运行（需 Node.js >= 18，零第三方依赖）
 
 ```bash
 git clone https://github.com/CHANPAJN/xianyu-tax-skill.git
 cd xianyu-tax-skill
 
-# Run built-in 2026 synthetic demo report
+# 1. 运行内置 2026 仿真示例账本输出完整报告
 node cli/xianyu-tax.mjs demo
 
-# Analyze an exported order CSV and export 3 UTF-8-BOM working paper CSVs
-node cli/xianyu-tax.mjs analyze ./orders-2026.csv \
+# 2. 核算本地导出的订单 CSV，并导出 3 张税务备查 CSV 底稿
+node cli/xianyu-tax.mjs analyze ./my-orders-2026.csv \
   --cutoff 2026-10-15 \
   --plat-income "16660.00,16776.00,18370.00" \
   --prev-other-residual 12500 \
@@ -61,18 +65,18 @@ node cli/xianyu-tax.mjs analyze ./orders-2026.csv \
   --special 18000 \
   --purchase-inv 82800 \
   --freight-inv 238 \
-  --export-dir ./working-papers
+  --export-dir ./tax-working-papers
 
-# Standalone 60,000 CNY basic deduction optimizer (Salary vs. Shop)
+# 3. 单独测算年度 60,000 元基本减除额放「工资综合所得」还是「网店经营所得」最省钱
 node cli/xianyu-tax.mjs optimize-deduction --profit 85000 --wage 150000 --social 24000 --special 12000 --sole-proprietor
 
-# Standalone purchase & freight invoice compliance check
+# 4. 单独检查采购进货发票与快递运费发票指标
 node cli/xianyu-tax.mjs check-invoices --orders 1200 --sales 260000 --purchase-inv 225000 --freight-inv 9600
 ```
 
-### 3. Install as an AI Agent Skill (Opt-In Only)
+### 方式三：作为 AI Agent Skill 挂载（支持 Antigravity / Claude Code / Cursor）
 
-Copy this repository into your preferred coding agent's `skills` directory so the agent invokes deterministic `--json` calculations instead of guessing tax math:
+本项目默认不自动修改任何全局目录。如需让本地 AI 编程助手调用确定性脚本算税（杜绝大模型心算幻觉或误套旧版 500 元起征点），按需复制到对应工具的 `skills` 目录即可：
 
 ```bash
 # Google Antigravity
@@ -84,23 +88,22 @@ cp -r ../xianyu-tax-skill ~/.claude/skills/xianyu-tax-skill
 
 ---
 
-## How It Works & Operational Transparency
+## 兼容表头格式与隐私安全说明
 
-- **Strict Zero-Network Architecture**: Neither the CLI nor `web/index.html` makes any external HTTP requests, loads remote fonts/CDNs, or collects telemetry. Financial CSVs never leave local memory.
-- **Zero Third-Party Dependencies**: Built exclusively on Node.js standard built-ins (`node:fs`, `node:path`, `node:test`, `TextDecoder`). No `node_modules` supply-chain surface.
-- **Integer-Cent Arithmetic**: All monetary inputs are converted to integer cents at parse time before aggregation and tax-separation rounding, preventing IEEE-754 floating-point drift.
-- **Isomorphic Web Build**: `web/index.html` is generated deterministically from `src/` via `npm run build:web` and verified by automated unit tests to guarantee cent-for-cent parity between Web and CLI outputs.
-- **Compliance Scope**: This project provides deterministic local accounting calculations based on publicly enacted Chinese tax regulations (listed in [`references/cn-tax-rules-2026.md`](./references/cn-tax-rules-2026.md)). It does not constitute formal legal or CPA advice; always verify final filings inside your local Electronic Tax Bureau (`电子税务局`) and Official IIT App (`个人所得税 App`).
+- **多平台导出 CSV 自适应映射**：自动识别订单号、确认收货/结算完成时间、下单时间、买家实付金额、售后退款金额、净收入与物流单号列，原生支持淘宝/天猫千牛、抖店、拼多多、京东、微信小店及闲鱼/闲管家等平台导出的标准 CSV/TSV 表格。
+- **100% 离线零网络外发**：命令行工具与单文件网页工作台均不包含任何网络请求、外部字体/CDN 或遥测代码，财务订单数据全程仅在本地内存中处理。
+- **整数“分”精度与同源构建**：全部金额统一转为整数“分”参与汇总与价税分离，消除浮点数累加误差；`web/index.html` 由 `npm run build:web` 从 `src/` 同源打包生成，确保网页端与命令行端分钱一致。
+- **合规边界声明**：本工具基于公开现行税法条文（详见 [`references/cn-tax-rules-2026.md`](./references/cn-tax-rules-2026.md)）生成本地核对底稿，不替代执业税务师专业意见；最终申报税额请以各地电子税务局及个人所得税 App 官方核定结果为准。
 
 ---
 
-## Verification & Testing
+## 本地测试与构建
 
 ```bash
 npm test
 npm run build:web
 ```
 
-## License
+## 开源协议
 
-Licensed under the [MIT License](./LICENSE).
+基于 [MIT License](./LICENSE) 协议开源。

@@ -1,37 +1,37 @@
 ---
 name: xianyu-tax-skill
-description: 2026 China individual online shop & sole proprietor deterministic tax calculator and compliance auditor (Xianyu / Goofish / Taobao / Pinduoduo / Douyin CSV). Use when the user asks about personal e-commerce tax filing, splitting orders before/after registering a business license, 2026 VAT Law 1,000 CNY daily threshold vs. 300,000 CNY quarterly exemption, Individual Income Tax Form A/B double-counting prevention, optimizing the 60,000 CNY basic deduction between salary and shop income, or auditing purchase/freight invoices.
+description: 中国个人电商与个体工商户 2026 新规税务确定性精算引擎。当用户询问电商报税、自然人切个体户换照分界核算、2026 新《增值税法》按日 1,000 元起征点剔除、个税《经营所得 A/B 表》防重复计税、年度 6 万元基本减除额在工资与经营所得间最优分配、进货与运费发票合规自检，或导入千牛、抖店、拼多多、闲鱼、闲管家订单 CSV 算税时调用。
 ---
 
-# China Individual Shop & Sole Proprietor 2026 Tax Skill (`xianyu-tax-skill`)
+# 中国个人电商与个体工商户 2026 新规税务精算技能
 
-Deterministic, zero-dependency local calculation engine for Chinese individual online sellers (闲鱼 / 闲管家 / 淘宝千牛 / 拼多多 / 抖店) navigating the **2026 PRC Value-Added Tax Law** and **Platform Quarterly Tax Reporting Rules (Announcement [2025] No. 15)**.
+零依赖本地确定性税务精算引擎，严格对齐 **2026《中华人民共和国增值税法》** 与 **《国家税务总局公告 2025 年第 15 号》（互联网平台涉税信息按季报送规则）**。
 
-## Mandatory Agent Execution Rules
+## 执行准则
 
-1. **Never rely on mental math or pre-2026 legacy thresholds**:
-   - Do **NOT** hallucinate the legacy 500 CNY per-occurrence VAT threshold. Effective January 1, 2026 (`MOF & STA Announcement [2026] No. 10`), the daily per-occurrence VAT threshold for unregistered natural persons is **1,000 CNY (tax-exclusive)**.
-   - Always run `cli/xianyu-tax.mjs` with `--json` to obtain cent-accurate numbers before presenting figures to the user.
-2. **Use `confirm_time` (settlement / buyer confirmation time) as the statutory revenue timestamp**:
-   - Under `STA Announcement [2025] No. 15`, domestic e-commerce platforms report quarterly seller net revenue based on **order confirmation/settlement time (`confirm_time`)**, not order placement time (`order_time`).
-   - Only fall back to `--fallback-order-time` if the user's exported CSV lacks a confirmation timestamp column, and explicitly note the caliber difference.
-3. **100% Local Privacy Boundary**:
-   - Process all order CSVs locally via `cli/xianyu-tax.mjs`. Never upload user financial ledgers to external endpoints.
-4. **Legal Reference Baseline**:
-   - Read `references/cn-tax-rules-2026.md` whenever citing specific statutory filing windows, progressive IIT brackets, or invoice compliance rules.
+1. **严禁大模型心算或套用 2026 年以前的过期起征点**：
+   - 严禁套用旧版按次 500 元增值税起征点。自 2026 年 1 月 1 日起（《财政部 税务总局公告 2026 年第 10 号》），未办照自然人按次（日）纳税起征点为 **每日不含税销售额 `1,000 元`**。
+   - 涉及订单汇总、价税分离、超额累进个税与免征额对比时，必须运行 `cli/xianyu-tax.mjs` 并加 `--json` 读取分钱级精确结果。
+2. **严格采用确认收货时间（`confirm_time`）作为计税归属口径**：
+   - 国内电商平台向税务机关按季推送收入均以买家确认收货 / 订单结算完成时间（`confirm_time`）为准，而非下单时间（`order_time`）。
+   - 仅当用户导出的表格确实缺失确认收货时间列时，才允许加 `--fallback-order-time` 回退估算，并明确告知口径差异。
+3. **100% 本地隐私边界**：
+   - 所有订单 CSV 仅在本地通过 `cli/xianyu-tax.mjs` 解析，严禁将用户原始财务订单上传至外部接口。
+4. **法规条文依据**：
+   - 需要引用具体公告文号、申报期限或超额累进税率阶梯时，先读取 `references/cn-tax-rules-2026.md`。
 
 ---
 
-## Deterministic CLI Commands
+## 命令行调用参数
 
-Resolve `<skill_root>` to the directory containing this `SKILL.md`. Requires Node.js `>= 18` (zero npm packages required).
+将 `<skill_root>` 替换为本 `SKILL.md` 所在目录（需 Node.js `>= 18`，零第三方依赖）。
 
-### 1. Full Order CSV Analysis & Cutoff Split (`analyze`)
+### 1. 导入订单 CSV 全量精算（`analyze`）
 
-Splits completed orders into **Pre-License Natural Person Stage** (`<= cutoff`) and **Post-License Sole Proprietor Stage** (`> cutoff`), filters out daily `< 1,000 CNY` (tax-exclusive) exempt days, reconciles Operating IIT Form A/B fields, optimizes the `60,000 CNY` basic deduction, and audits freight/purchase invoices:
+自动完成「亮照前自然人段 vs 亮照后新个体户段」切分、按日 1,000 元不含税起征点剔除、个税 A/B 表防重计核验、6 万免征额最优分配与进货/运费发票体检：
 
 ```bash
-node "<skill_root>/cli/xianyu-tax.mjs" analyze "<path/to/orders.csv>" \
+node "<skill_root>/cli/xianyu-tax.mjs" analyze "<订单表路径.csv>" \
   --cutoff 2026-10-15 \
   --plat-income "16660.00,16776.00,18370.00" \
   --prev-other-residual 12500 \
@@ -42,22 +42,22 @@ node "<skill_root>/cli/xianyu-tax.mjs" analyze "<path/to/orders.csv>" \
   --special 18000 \
   --purchase-inv 82800 \
   --freight-inv 238 \
-  --export-dir "<output/working-papers>" \
+  --export-dir "<底稿输出目录>" \
   --json
 ```
 
-Key flags:
-- `--cutoff <YYYY-MM-DD>`: Last calendar day before registering the Sole Proprietorship (`个体工商户`) license. Omit to compare full-year unlicensed vs. full-year licensed scenarios.
-- `--plat-income <Q1,Q2,Q3>`: Exact quarterly net revenue pre-filled by the platform in the Individual Income Tax App (`个人所得税 App -> 平台销售货物收入`). Omit to estimate from local `confirm_time` quarters.
-- `--prev-other-residual <CNY>`: Previous period amount inherited in the manual `其他收入` input box on Form A, used to detect and quantify double-counting overpayment risk.
-- `--paid-vat-quarters <2026-Q1,...>`: Deduct quarters whose natural-person VAT has already been settled.
-- `--surtax <county|urban|rural>`: Half-rate local surtax multiplier on VAT (`county` = 5% for county/town, `urban` = 6% for city districts, `rural` = 3%).
-- `--shop <shopA,shopB>`: Filter specific shop accounts from a multi-shop CSV export.
-- `--export-dir <dir>`: Export 3 UTF-8-BOM CSV working papers (`01_税务精算汇总底稿.csv`, `02_按日1000元增值税筛查台账.csv`, `03_逐笔完结订单备查明细.csv`) plus a Markdown report.
+关键参数说明：
+- `--cutoff <YYYY-MM-DD>`：办理个体工商户营业执照前的最后一天（该日 `23:59:59` 前归自然人阶段，次日起归新个体户阶段；不传则对比全年无照 vs 全年办照差额）。
+- `--plat-income <Q1,Q2,Q3>`：个人所得税 App「平台销售货物收入」已同步的各季度金额（不传则按本地前序完整季度确认收货净额自动测算）。
+- `--prev-other-residual <金额>`：个税 App 上期手工填在「其他收入」框里的残留金额，用于检测并量化忘记清零导致的重复缴税金额。
+- `--paid-vat-quarters <2026-Q1,...>`：扣除已完税的自然人增值税季度。
+- `--surtax <county|urban|rural>`：减半附加税费占增值税比例（县城/镇 `county` 默认 `5%`，市区 `urban` 为 `6%`，其他地区 `rural` 为 `3%`）。
+- `--shop <店名1,店名2>`：从多店铺混合导出表中筛选指定店铺核算。
+- `--export-dir <目录>`：导出 3 份 UTF-8-BOM 备查 CSV 底稿（汇总底稿、按日 1000 元筛查台账、逐笔完结订单明细）与 Markdown 报告。
 
-### 2. Standalone 60,000 CNY Basic Deduction Optimizer (`optimize-deduction`)
+### 2. 单独测算年度 60,000 元基本减除额最优分配（`optimize-deduction`）
 
-When the user has no CSV handy and simply wants to know whether to claim the annual `60,000 CNY` basic deduction on their **day-job salary (`综合所得`)** or **online shop (`经营所得`)**:
+无需订单表，直接测算同时有外部工资和经营利润时，6 万免征额放哪一边全年总个税最低：
 
 ```bash
 node "<skill_root>/cli/xianyu-tax.mjs" optimize-deduction \
@@ -68,11 +68,11 @@ node "<skill_root>/cli/xianyu-tax.mjs" optimize-deduction \
   --sole-proprietor \
   --json
 ```
-*(Omit `--sole-proprietor` for unregistered natural person `其他经营所得`, which does not receive the 50% sole-proprietor IIT reduction.)*
+*(注：未办照自然人申报《其他经营所得》不享受个体户个税减半，去掉 `--sole-proprietor` 即可。)*
 
-### 3. Standalone Multi-Shop Invoice Self-Audit (`check-invoices`)
+### 3. 单独检查多店进货发票与快递运费发票（`check-invoices`）
 
-Checks `Freight Invoice Total ÷ Completed Net Orders` against normal logistics benchmarks and flags revenue-cost margin inversions caused by cross-entity misbilling:
+核算 `快递运费发票总额 ÷ 净成交订单笔数` 是否处于正常区间，并排查跨店串票引发的负毛利倒挂：
 
 ```bash
 node "<skill_root>/cli/xianyu-tax.mjs" check-invoices \
@@ -85,13 +85,11 @@ node "<skill_root>/cli/xianyu-tax.mjs" check-invoices \
 
 ---
 
-## Four Core Pitfalls to Highlight in User Explanations
+## 向用户解释结果时必提的 4 个实操要点
 
-1. **Tax-Inclusive vs. Tax-Exclusive 1,000 CNY Daily Threshold**:
-   At the 1% reduced VAT rate, a day with `¥1,006.00` in tax-inclusive net sales converts to `1006 / 1.01 = ¥996.04` tax-exclusive (`< ¥1,000.00`), making that entire day **100% exempt from VAT**. Always report `marginalExemptDays` when `> 0`.
-2. **Statutory Filing Window for Natural Person Per-Occurrence VAT**:
-   Under Article 44 of the *VAT Law Implementation Regulations*, natural-person per-occurrence VAT incurred during calendar year `Y` may be filed and settled anytime up to **`June 30 of Year Y+1`** with **zero late fees (`0` 滞纳金)** within that window.
-3. **Form A Cumulative Roll-Forward & `其他收入` Cleanup**:
-   `其他经营所得 (A表)` always starts from January (`YYYY-01`) on a cumulative basis. Once a platform syncs Q1–Q3 revenue into `平台销售货物收入`, the tax app still carries over last quarter's manual `其他收入` entry. Users **must clear old manual entries first** and enter *only* unsynced tail days (or `0.00`), then clear the manual box again during next year's Jan–Mar `B表` annual settlement after Q4 syncs.
-4. **Never Mix Invoices Across Separate Tax Entities**:
-   Do not bill purchase or courier invoices belonging to a high-volume lump-sum (`定期定额`) shop under a separate book-audited (`查账征收`) shop's tax ID; doing so distorts `freight per order` and triggers negative-margin tax alerts.
+1. **含税过千不等于应税（价税分离临界免税日）**：在 1% 征收率下，单日含税净销售额 `¥1,000.00 ~ ¥1,009.99` 除以 `1.01` 后不含税销售额小于 `¥1,000.00`，依法整日免征增值税（关注返回结果中的 `marginalExemptDays`）。
+2. **自然人按次增值税次年 6 月 30 日法定免息清缴期**：依据《增值税法实施条例》第四十四条，当年自然人阶段的按次增值税在次年 `6 月 30 日` 前申报清缴均属法定期限内，`0` 滞纳金。
+3. **个税 A 表先清零旧「其他收入」，次年 B 表再清尾数**：A 表为年初起累计预缴制，填报前必须先删掉系统自动带出的上期「其他收入」残留值，仅填入尚未进入季度同步的收尾天数净额；次年 1~3 月平台报完 Q4 办理《B 表》年度汇算时，再把手工栏清零防尾段重复计税。
+4. **不同营业执照主体严禁串开发票**：定期定额大店的进货发票与快递发票不得张冠李戴开到查账征收小店名下，否则会导致单均运费超标或进销倒挂预警。
+
+兼容数据表来源：淘宝/天猫千牛、抖店、拼多多、京东、微信小店及闲鱼/闲管家等平台导出的标准订单 CSV。

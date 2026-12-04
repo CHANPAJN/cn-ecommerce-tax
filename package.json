@@ -1,7 +1,7 @@
 {
   "name": "xianyu-tax-skill",
   "version": "1.0.0",
-  "description": "Zero-dependency 2026 China e-commerce seller tax calculator, individual-to-sole-proprietor cutoff splitter, daily 1,000 CNY VAT threshold filter & offline workbench (Xianyu / Goofish / Taobao / Pinduoduo / Douyin CSV)",
+  "description": "中国个人电商与个体工商户 2026 新规税务确定性精算引擎 · 单文件离线工作台与 AI Agent Skill",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -15,7 +15,6 @@
   "files": [
     "SKILL.md",
     "README.md",
-    "README.zh-CN.md",
     "LICENSE",
     "src/",
     "cli/",

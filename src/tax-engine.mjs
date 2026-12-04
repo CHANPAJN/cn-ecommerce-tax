@@ -560,7 +560,7 @@ export function auditInvoiceCompliance(completedOrders, params = {}) {
       alerts.push({
         level: 'INFO',
         code: 'FREIGHT_INVOICE_LOW',
-        message: `单均运费仅 ¥${freightPerOrder.toFixed(2)}/单（共 ${shippedOrders} 笔含物流记录）。建议在顺丰/京东/通达系小程序按月补开电子普票作为合法成本凭证。`
+        message: `单均运费仅 ¥${freightPerOrder.toFixed(2)}/单（共 ${shippedOrders} 笔含物流记录）。建议在顺丰/京东/通达系小程序按月补开电子普通发票作为合法成本凭证。`
       });
     }
   } else if (shippedOrders > 0 && freightInvoiceYuan === 0) {
@@ -568,7 +568,7 @@ export function auditInvoiceCompliance(completedOrders, params = {}) {
     alerts.push({
       level: 'WARN',
       code: 'FREIGHT_INVOICE_ZERO',
-      message: `检测到 ${shippedOrders} 笔实物物流发运订单，但当前录入运费发票为 ¥0.00，建议及时归集月度物流电子普票。`
+      message: `检测到 ${shippedOrders} 笔实物物流发运订单，但当前录入运费发票为 ¥0.00，建议及时归集月度物流电子普通发票。`
     });
   }
 
@@ -585,7 +585,7 @@ export function auditInvoiceCompliance(completedOrders, params = {}) {
     alerts.push({
       level: 'WARN',
       code: 'PURCHASE_INVOICE_ZERO',
-      message: '当前录入采购进货发票为 ¥0.00，查账征收下若缺乏上游进货普票/结算凭证，账面虚高利润将面临高额个税负担。'
+      message: '当前录入采购进货发票为 ¥0.00，查账征收下若缺乏上游进货普通发票或结算凭证，账面虚高利润将面临高额个税负担。'
     });
   }
 

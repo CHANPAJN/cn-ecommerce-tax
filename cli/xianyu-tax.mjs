@@ -52,7 +52,7 @@ function parseCliArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`xianyu-tax-skill — 2026 中国个人网店 / 个体户新规税务精算命令行工具 (100% 本地离线)
+  console.log(`2026 中国个人电商与个体工商户新规税务精算命令行工具 (100% 本地离线)
 
 用法:
   node cli/xianyu-tax.mjs analyze <订单表.csv> [选项]

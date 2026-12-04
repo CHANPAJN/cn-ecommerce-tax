@@ -25,11 +25,12 @@ const sampleCsvText = fs.readFileSync(path.join(rootDir, 'examples', 'sample-ord
 const sampleCfgJson = fs.readFileSync(path.join(rootDir, 'examples', 'sample-config.json'), 'utf8').trim();
 
 const html = `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中国个人网店 / 个体户 2026 新规税务精算台 · Xianyu Tax Skill</title>
+  <title>中国个人电商与个体户 2026 新规税务精算台</title>
   <style>
     :root {
       --bg-page: #F6F7F9;
@@ -613,7 +614,7 @@ const html = `<!DOCTYPE html>
         </svg>
       </div>
       <div>
-        <div class="brand-title" id="uiBrandTitle">中国个人网店 / 个体户 2026 新规税务精算台</div>
+        <div class="brand-title" id="uiBrandTitle">中国个人电商与个体户 2026 新规税务精算台</div>
       </div>
       <span class="offline-pill" id="uiOfflineBadge">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -624,10 +625,6 @@ const html = `<!DOCTYPE html>
     </div>
 
     <div class="topbar-actions">
-      <div class="seg-group" role="group" aria-label="Language Switch">
-        <button type="button" class="seg-btn active" id="langZhBtn">中文</button>
-        <button type="button" class="seg-btn" id="langEnBtn">EN</button>
-      </div>
       <button type="button" class="btn" id="loadSampleBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
@@ -718,14 +715,14 @@ const html = `<!DOCTYPE html>
       </div>
 
       <div class="field-group">
-        <div class="group-caption" id="grpInvTitle">4. 进货票与运费票合规体检</div>
+        <div class="group-caption" id="grpInvTitle">4. 进货与运费发票合规体检</div>
         <div class="form-grid-2">
           <div class="form-row">
-            <label for="purchaseInvInput"><span id="lblPurchaseInv">采购进货普票(元)</span></label>
+            <label for="purchaseInvInput"><span id="lblPurchaseInv">采购进货发票(元)</span></label>
             <input type="number" id="purchaseInvInput" min="0" step="500" value="82800" />
           </div>
           <div class="form-row">
-            <label for="freightInvInput"><span id="lblFreightInv">快递物流普票(元)</span></label>
+            <label for="freightInvInput"><span id="lblFreightInv">快递运费发票(元)</span></label>
             <input type="number" id="freightInvInput" min="0" step="10" value="238" />
           </div>
         </div>
@@ -742,9 +739,9 @@ const html = `<!DOCTYPE html>
           <line x1="12" y1="18" x2="12" y2="12"></line>
           <line x1="9" y1="15" x2="15" y2="15"></line>
         </svg>
-        <div class="drop-title" id="uiDropTitle">拖入闲鱼 / 闲管家 / 千牛 / 拼多多 / 抖店导出订单 CSV</div>
+        <div class="drop-title" id="uiDropTitle">拖入电商平台导出的订单明细 CSV</div>
         <div class="drop-desc" id="uiDropDesc">
-          自动兼容 UTF-8 与 Windows GBK/GB18030 编码，按确认收货口径切分「个人身份段」与「新个体工商户段」，剔除单日未满 1,000 元免税日并输出税务备查底稿。所有计算 100% 在本地浏览器内存完成。
+          自动识别 UTF-8 与 Windows GBK/GB18030 编码，按确认收货口径切分「自然人身份段」与「新个体工商户段」，剔除单日未满 1,000 元免税日并输出税务备查底稿。所有计算 100% 在本地浏览器内存完成。
         </div>
         <div style="display:flex;gap:10px;margin-top:6px;">
           <button type="button" class="btn btn-primary" id="emptyImportBtn">选择本地订单 CSV</button>
@@ -980,7 +977,6 @@ ${exporterSrc}
     const EMBEDDED_SAMPLE_CONFIG = ${sampleCfgJson};
 
     const state = {
-      lang: 'zh',
       parsedCsv: null,
       fileName: '',
       surtaxRegion: 'county',
@@ -988,35 +984,6 @@ ${exporterSrc}
       dayFilter: 'all',
       orderFilter: 'all',
       lastReport: null
-    };
-
-    const I18N = {
-      zh: {
-        brandTitle: '中国个人网店 / 个体户 2026 新规税务精算台',
-        offlineText: '纯本地离线核算 · 零网络请求',
-        sampleBtn: '体验仿真示例账本',
-        reimportBtn: '更换订单表',
-        importCsv: '导入订单 CSV',
-        exportCsv: '导出备查 CSV 底稿 (3表)',
-        paramTitle: '精算参数配置',
-        tabOverview: '分界与双口径总表',
-        tabDaily: '按日1000元增值税台账',
-        tabDeduct: '6万免征额与发票体检',
-        tabOrders: '完结订单备查明细'
-      },
-      en: {
-        brandTitle: 'China Indie E-Commerce 2026 Tax Workbench',
-        offlineText: '100% Local Offline · Zero Network Calls',
-        sampleBtn: 'Load 2026 Synthetic Demo',
-        reimportBtn: 'Switch CSV',
-        importCsv: 'Import Order CSV',
-        exportCsv: 'Export Audit CSVs (3 Files)',
-        paramTitle: 'Tax Parameters',
-        tabOverview: 'Entity Split & Filing',
-        tabDaily: 'Daily 1,000 CNY VAT Ledger',
-        tabDeduct: '60k Deduction & Invoice Audit',
-        tabOrders: 'Completed Orders'
-      }
     };
 
     function fmtMoney(num) {
@@ -1057,18 +1024,10 @@ ${exporterSrc}
       };
     }
 
-    function applyLanguage() {
-      const t = I18N[state.lang];
-      document.getElementById('uiBrandTitle').textContent = t.brandTitle;
-      document.getElementById('uiOfflineText').textContent = t.offlineText;
-      document.getElementById('uiSampleBtnText').textContent = t.sampleBtn;
-      document.getElementById('uiReimportText').textContent = t.reimportBtn;
-      document.getElementById('uiPrimaryBtnText').textContent = state.parsedCsv ? t.exportCsv : t.importCsv;
-      document.getElementById('uiParamTitle').textContent = t.paramTitle;
-      document.getElementById('tabBtnOverview').textContent = t.tabOverview;
-      document.getElementById('tabBtnDaily').textContent = t.tabDaily;
-      document.getElementById('tabBtnDeduct').textContent = t.tabDeduct;
-      document.getElementById('tabBtnOrders').textContent = t.tabOrders;
+    function syncPrimaryButtonText() {
+      document.getElementById('uiPrimaryBtnText').textContent = state.parsedCsv
+        ? '导出备查 CSV 底稿 (3表)'
+        : '导入订单 CSV';
     }
 
     function escapeHtml(str) {
@@ -1088,7 +1047,7 @@ ${exporterSrc}
       document.getElementById('emptyDropzone').style.display = 'none';
       document.getElementById('dashboardContent').style.display = 'block';
       document.getElementById('reimportBtn').style.display = 'inline-flex';
-      applyLanguage();
+      syncPrimaryButtonText();
 
       const metaEl = document.getElementById('fileMetaTag');
       metaEl.textContent = '已载入 ' + rpt.meta.yearCompletedOrders + '笔完结';
@@ -1235,7 +1194,7 @@ ${exporterSrc}
       document.getElementById('invoiceCheckBody').innerHTML = [
         '<tr><td>单均运费指标 (运费发票 ÷ 净成交单数)</td><td class="num">' + fmtMoney(inv.freightPerOrder) + '/单</td><td class="tnum">¥' + inv.normalFreightRange[0].toFixed(2) + ' ~ ¥' + inv.normalFreightRange[1].toFixed(2) + '/单</td><td>' + (inv.freightStatus === 'PASS' ? '正常合规区间' : inv.freightStatus) + '</td></tr>',
         '<tr><td>票面进销毛利率 ((净销额 - 有票总成本) ÷ 净销额)</td><td class="num">' + inv.documentedMarginPercent.toFixed(2) + '%</td><td class="tnum">&ge; 0.00% (防长期进销倒挂)</td><td>' + (inv.marginStatus === 'PASS' ? '进销匹配正常' : inv.marginStatus) + '</td></tr>',
-        '<tr><td>采购进货普票 + 快递普票 + 平台费凭证合计</td><td class="num">' + fmtMoney(inv.totalDocumentedCostYuan) + '</td><td class="tnum">对应净销售额 ' + fmtMoney(inv.netSalesYuan) + '</td><td>共覆盖 ' + inv.orderCount + '笔完结单 (' + inv.shippedOrders + '笔含物流单号)</td></tr>'
+        '<tr><td>采购进货发票 + 快递运费发票 + 平台服务费合计</td><td class="num">' + fmtMoney(inv.totalDocumentedCostYuan) + '</td><td class="tnum">对应净销售额 ' + fmtMoney(inv.netSalesYuan) + '</td><td>共覆盖 ' + inv.orderCount + '笔完结单 (' + inv.shippedOrders + '笔含物流单号)</td></tr>'
       ].join('');
     }
 
@@ -1390,19 +1349,6 @@ ${exporterSrc}
         state.orderFilter = btn.getAttribute('data-ordfilter');
         renderOrdersTable();
       });
-    });
-
-    document.getElementById('langZhBtn').addEventListener('click', () => {
-      state.lang = 'zh';
-      document.getElementById('langZhBtn').classList.add('active');
-      document.getElementById('langEnBtn').classList.remove('active');
-      applyLanguage();
-    });
-    document.getElementById('langEnBtn').addEventListener('click', () => {
-      state.lang = 'en';
-      document.getElementById('langEnBtn').classList.add('active');
-      document.getElementById('langZhBtn').classList.remove('active');
-      applyLanguage();
     });
 
     // Auto-load synthetic demo if ?demo=1 is passed (handy for instant preview & visual QA)

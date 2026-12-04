@@ -112,7 +112,7 @@ export function formatMarkdownReport(report) {
   const { meta, splitSummary, quarterlyDualCaliber, vatComparison, operatingReconciliation, deductionOptimization, invoiceAudit } = report;
   const lines = [];
 
-  lines.push(`# ${meta.taxYear} 中国个人网店 / 个体户新规税务精算报告`);
+  lines.push(`# ${meta.taxYear} 中国个人电商与个体工商户新规税务精算报告`);
   lines.push('');
   lines.push(`- **核算口径**：确认收货结算时间（对齐《国家税务总局公告2025年第15号》平台报送口径）`);
   lines.push(`- **有效完结订单**：${meta.yearCompletedOrders} 笔（自动剔除未收货/关闭/全额退款 ${meta.excludedRows} 笔）`);
